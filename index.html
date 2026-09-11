@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MNM Trío, jazz rock fusión desde Córdoba, Argentina.">
+  <meta property="og:title" content="MNM Trío | Jazz rock fusión">
+  <meta property="og:description" content="Música, videos, rider técnico y contrataciones de MNM Trío.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <title>MNM Trío | Jazz rock fusión</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b1012'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='%23e48767' text-anchor='middle'%3EMNM%3C/text%3E%3C/svg%3E">
+  <!-- Cuando haya dominio definitivo: agregar <link rel="canonical">, og:url, og:image, twitter:card+image y "url"/"image" en el JSON-LD de abajo (todos requieren URL absoluta). -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MusicGroup",
+    "name": "MNM Trío",
+    "genre": ["Jazz", "Jazz fusion", "Rock"],
+    "foundingLocation": { "@type": "Place", "name": "Córdoba, Argentina" },
+    "member": [
+      { "@type": "Person", "name": "Álvaro Medrano" },
+      { "@type": "Person", "name": "Juan Nieva" },
+      { "@type": "Person", "name": "André Maurel" }
+    ],
+    "sameAs": [
+      "https://www.youtube.com/@MNM.Tr%C3%ADo",
+      "https://www.instagram.com/trio.mnm/",
+      "https://linktr.ee/mnm.trio"
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1012; --surface: #111a1d; --surface-raised: #182326; --ink: #f4f0e8;
+      --muted: #a6b0ae; --line: rgba(244,240,232,.14); --teal: #72c4be; --coral: #e48767;
+      --yellow: #e6c76a; --shadow: 0 22px 70px rgba(0,0,0,.24); --radius: 12px;
+    }
+    [data-theme="light"] { --bg: #f1efe9; --surface: #fffdf8; --surface-raised: #e7efec; --ink: #17272b; --muted: #5d6d6c; --line: rgba(23,39,43,.16); --teal: #287c7e; --coral: #bd573d; --yellow: #a1771d; --shadow: 0 18px 48px rgba(32,50,49,.12); }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif; line-height: 1.6; overflow-x: hidden; transition: background .3s, color .3s; }
+    a { color: inherit; }
+    .mono, .eyebrow { font-family: "DM Mono", monospace; }
+    .eyebrow { color: var(--teal); font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; }
+    .site-header { position: fixed; inset: 0 0 auto; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+    .nav { max-width: 1180px; margin: auto; min-height: 72px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .brand { font-weight: 800; letter-spacing: .08em; text-decoration: none; }
+    .brand span { color: var(--coral); }
+    .nav-links { display: flex; gap: 22px; align-items: center; font-size: .86rem; }
+    .nav-links a { text-decoration: none; color: var(--muted); }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-toggle { display: none; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 7px; background: transparent; color: var(--ink); cursor: pointer; font-size: 1.1rem; }
+    .theme-button, .icon-button { width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; }
+    .theme-button:hover, .icon-button:hover { border-color: var(--teal); color: var(--teal); }
+    .nav-toggle:hover { border-color: var(--teal); color: var(--teal); }
+    .mobile-nav { display: none; max-width: 1180px; margin: 0 auto; padding: 0 24px 18px; }
+    .mobile-nav a { display: block; padding: 10px 0; color: var(--muted); text-decoration: none; border-top: 1px solid var(--line); }
+    .mobile-nav a:hover { color: var(--teal); }
+    main { overflow: hidden; }
+    .hero { min-height: 92vh; padding: 124px 24px 72px; display: grid; align-items: end; position: relative; isolation: isolate; overflow: hidden; background: var(--bg); }
+    .hero-bg { position: absolute; inset: 0; z-index: -2; }
+    .hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; filter: contrast(1.05) saturate(.75); }
+    .hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(5,7,8,.92) 0%, rgba(5,7,8,.82) 32%, rgba(5,7,8,.4) 58%, rgba(5,7,8,.08) 78%), linear-gradient(180deg, rgba(5,7,8,.1) 0%, rgba(5,7,8,.35) 55%, rgba(5,7,8,.88) 100%); }
+    [data-theme="light"] .hero-bg::after { background: linear-gradient(100deg, rgba(9,13,14,.92) 0%, rgba(9,13,14,.82) 32%, rgba(9,13,14,.42) 58%, rgba(9,13,14,.1) 78%), linear-gradient(180deg, rgba(9,13,14,.12) 0%, rgba(9,13,14,.38) 55%, rgba(9,13,14,.9) 100%); }
+    .hero-inner { width: min(820px, 100%); min-width: 0; margin: 0 auto 0 0; }
+    .hero-copy { position: relative; z-index: 2; min-width: 0; }
+    .hero h1 { max-width: 780px; margin: 18px 0 12px; font-size: clamp(3.8rem, 11vw, 9.5rem); line-height: .88; letter-spacing: -.08em; color: #f4f0e8; }
+    .hero h1 span { color: var(--coral); }
+    .hero-lead { max-width: 540px; margin: 0 0 30px; font-size: 1.18rem; color: rgba(244,240,232,.82); overflow-wrap: anywhere; }
+    .hero-actions, .button-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero .button { border-color: rgba(244,240,232,.35); color: #f4f0e8; }
+    .hero .button:hover { border-color: var(--teal); }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 18px; border: 1px solid var(--line); border-radius: 7px; text-decoration: none; font-size: .88rem; font-weight: 700; cursor: pointer; background: transparent; color: var(--ink); }
+    .button:hover { transform: translateY(-2px); border-color: var(--teal); }
+    .button-primary { background: var(--teal); color: #092022; border-color: var(--teal); }
+    .button-coral { background: var(--coral); color: #24120d; border-color: var(--coral); }
+    .section { max-width: 1180px; margin: auto; padding: 104px 24px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 28px; margin-bottom: 38px; }
+    h2 { max-width: 650px; margin: 8px 0 0; font-size: clamp(2rem, 5vw, 4rem); line-height: 1; letter-spacing: -.06em; }
+    h3 { margin: 0 0 8px; line-height: 1.15; }
+    .lede { max-width: 650px; color: var(--muted); }
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 64px; align-items: start; }
+    .about-copy { font-size: 1.08rem; }
+    .about-copy p { margin: 0 0 20px; }
+    .fact-list { border-top: 1px solid var(--line); }
+    .fact { display: flex; justify-content: space-between; gap: 20px; padding: 15px 0; border-bottom: 1px solid var(--line); font-size: .9rem; }
+    .fact span { color: var(--muted); text-align: right; }
+    .video-grid, .member-grid, .resource-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .video-card, .member-card, .resource-card, .contact-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+    .video-frame { aspect-ratio: 16 / 9; background: #050708; }
+    .video-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .card-body { padding: 20px; }
+    .card-body p { color: var(--muted); font-size: .86rem; margin: 7px 0 0; }
+    .credits { color: var(--muted); font-size: .75rem; margin-top: 14px; }
+    .carousel-shell { position: relative; }
+    .carousel-viewport { overflow: hidden; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+    .carousel-track { display: flex; transition: transform .65s cubic-bezier(.22,.61,.36,1); }
+    .slide { min-width: 100%; aspect-ratio: 16 / 9; position: relative; background: var(--surface-raised); }
+    .slide img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
+    .slide figcaption { position: absolute; inset: auto 0 0; padding: 48px 24px 20px; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.72)); font-size: .86rem; }
+    .carousel-control { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; background: rgba(11,16,18,.72); color: #fff; border-color: rgba(255,255,255,.35); }
+    .carousel-control.prev { left: 14px; } .carousel-control.next { right: 14px; }
+    .carousel-footer { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding-top: 14px; }
+    .dots { display: flex; gap: 6px; }
+    .dot { width: 28px; height: 4px; padding: 0; border: 0; background: var(--line); cursor: pointer; } .dot.active { background: var(--coral); }
+    .member-card { overflow: hidden; }
+    .member-photo { aspect-ratio: 4 / 5; overflow: hidden; background: var(--surface-raised); }
+    .member-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; filter: saturate(.75); transition: transform .5s; }
+    .member-photo--maurel img { object-fit: contain; padding: 8px; }
+    .member-card:hover img { transform: scale(1.04); }
+    .role { color: var(--coral); font-family: "DM Mono", monospace; font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; }
+    .rider-band { background: var(--surface-raised); border-block: 1px solid var(--line); }
+    .rider-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+    .rider-item { padding: 22px; background: var(--surface); }
+    .rider-item strong { display: block; font-family: "DM Mono", monospace; color: var(--teal); font-size: .72rem; text-transform: uppercase; margin-bottom: 8px; }
+    .rider-item span { font-size: .9rem; color: var(--muted); }
+    .input-table { width: 100%; margin-top: 18px; border-collapse: collapse; font-size: .85rem; background: var(--surface); border: 1px solid var(--line); }
+    .input-table th, .input-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--line); }
+    .input-table th { color: var(--teal); font-family: "DM Mono", monospace; font-size: .7rem; text-transform: uppercase; }
+    .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .contact-panel { padding: 28px; }
+    .resource-card { padding: 24px; }
+    .resource-card p { min-height: 48px; color: var(--muted); font-size: .88rem; }
+    .contact-panel form { margin-top: 12px; }
+    .field { margin-bottom: 15px; }
+    .field label { display: block; margin-bottom: 6px; color: var(--muted); font-size: .78rem; }
+    .field input, .field textarea { width: 100%; padding: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 6px; font: inherit; }
+    .field textarea { min-height: 120px; resize: vertical; }
+    .contact-links { display: grid; gap: 12px; margin-top: 22px; }
+    .contact-links a { padding-bottom: 10px; border-bottom: 1px solid var(--line); color: var(--muted); text-decoration: none; }
+    .contact-links a:hover { color: var(--teal); }
+    .site-footer { max-width: 1180px; padding: 30px 24px 48px; margin: auto; display: flex; justify-content: space-between; gap: 20px; color: var(--muted); font-size: .76rem; border-top: 1px solid var(--line); }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s, transform .7s; } .reveal.visible { opacity: 1; transform: none; }
+    .skip-link { position: absolute; top: -48px; left: 12px; z-index: 100; padding: 10px 16px; background: var(--teal); color: #092022; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: .85rem; transition: top .2s; }
+    .skip-link:focus { top: 12px; }
+    .form-status { min-height: 1.2em; margin-top: 10px; font-size: .82rem; color: var(--teal); }
+    .form-help { margin: 8px 0 0; color: var(--muted); font-size: .78rem; }
+    @media (max-width: 850px) { .nav-links { display: none; } .nav-toggle { display: block; } .mobile-nav.is-open { display: block; } .about-grid, .contact-layout { grid-template-columns: 1fr; gap: 34px; } .hero-lead { max-width: 100%; } .hero-actions { display: grid; grid-template-columns: 1fr; max-width: 360px; } .hero-actions .button { width: 100%; } .hero-bg img { object-position: 42% 26%; } .hero-bg::after { background: linear-gradient(180deg, rgba(5,7,8,.28) 0%, rgba(5,7,8,.55) 40%, rgba(5,7,8,.94) 78%); } [data-theme="light"] .hero-bg::after { background: linear-gradient(180deg, rgba(9,13,14,.32) 0%, rgba(9,13,14,.58) 40%, rgba(9,13,14,.95) 78%); } .video-grid, .member-grid, .resource-grid { grid-template-columns: 1fr 1fr; } .rider-grid { grid-template-columns: repeat(2, 1fr); } .section-heading { display: block; } }
+    @media (max-width: 560px) { .hero { min-height: 86vh; padding: 98px 18px 72px; } .hero-inner { width: 100%; gap: 28px; } .hero h1 { font-size: 4.3rem; } .hero-bg img { object-position: 38% 24%; } .hero-actions { display: grid; grid-template-columns: 1fr; } .hero-actions .button { width: 100%; } .section { padding: 76px 18px; } .nav { padding: 0 18px; } .mobile-nav { padding-inline: 18px; } .video-grid, .member-grid, .resource-grid, .rider-grid { grid-template-columns: 1fr; } .slide { aspect-ratio: 4 / 3; } .carousel-control { width: 36px; height: 36px; } .site-footer { display: block; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Ir al contenido principal</a>
+  <header class="site-header"><nav class="nav" aria-label="Navegación principal"><a class="brand" href="#inicio">MNM<span>·</span>TRÍO</a><div class="nav-links"><a href="#musica">Música</a><a href="#banda">Banda</a><a href="#galeria">Fotos</a><a href="#rider">Rider</a><a href="#contacto">Booking</a></div><div class="nav-actions"><button class="nav-toggle" id="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-nav">☰</button><button class="theme-button" id="theme-toggle" type="button" aria-label="Cambiar tema">◐</button></div></nav><div class="mobile-nav" id="mobile-nav"><a href="#musica">Música</a><a href="#banda">Banda</a><a href="#galeria">Fotos</a><a href="#rider">Rider</a><a href="#contacto">Booking</a></div></header>
+  <main id="main">
+    <section class="hero" id="inicio"><figure class="hero-bg"><img src="assets/images/hero/mnm-grupal.webp" alt="MNM Trío tocando en vivo en un salón con columnas" width="960" height="1280" fetchpriority="high"></figure><div class="hero-inner reveal"><div class="hero-copy"><div class="eyebrow">Jazz rock fusión · Córdoba, Argentina</div><h1>MNM<br><span>Trío</span></h1><p class="hero-lead">Trío instrumental para festivales, salas, ciclos culturales y eventos que necesitan música en vivo con identidad, dinámica y oficio de escenario.</p><div class="hero-actions"><a class="button button-primary" href="#musica">Ver videos</a><a class="button" href="#contacto">Contrataciones</a><a class="button" href="rider-tecnico-mnm.pdf" download>Rider PDF ↓</a></div></div></div></section>
+    <section class="section reveal" id="sobre"><div class="section-heading"><div><div class="eyebrow">01 · La propuesta</div><h2>Claro para programar. Vivo para escuchar.</h2></div></div><div class="about-grid"><div class="about-copy"><p>MNM Trío es una formación instrumental de Córdoba, Argentina, que explora el jazz contemporáneo y la improvisación desde un lenguaje abierto, dinámico y expresivo.</p><p>Integrado por Álvaro Medrano en bajo, Juan Nieva en guitarra y André Maurel en batería, el trío reúne recorridos por el jazz, el rock, el folklore y la música latinoamericana.</p><p>La propuesta funciona en escenarios de escucha, festivales, salas, galerías, espacios culturales y eventos que buscan un show instrumental con intensidad y adaptación al lugar.</p></div><div class="fact-list"><div class="fact"><b>Formación</b><span>Trío instrumental</span></div><div class="fact"><b>Duración</b><span>50-70 minutos</span></div><div class="fact"><b>Formato</b><span>Acústico o amplificado</span></div><div class="fact"><b>Base</b><span>Córdoba, Argentina</span></div><div class="fact"><b>Ideal para</b><span>Festivales, salas y eventos culturales</span></div></div></div></section>
+    <section class="section reveal" id="musica"><div class="section-heading"><div><div class="eyebrow">02 · En vivo</div><h2>Tres piezas, una conversación.</h2></div><a class="button" href="https://www.youtube.com/@MNM.Tr%C3%ADo" target="_blank" rel="noopener">Canal de YouTube ↗</a></div><div class="video-grid"><article class="video-card"><div class="video-frame"><iframe loading="lazy" src="https://www.youtube.com/embed/z4h0FmdXn4w" title="MNM Trío - ATENTO" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="card-body"><div class="eyebrow">Original · MNM Trío</div><h3>ATENTO</h3><p>Tema original de MNM Trío.</p><div class="credits">Video y edición: Esteban Camandone<br>Grabación, mezcla y mastering: Tomás Cerrada</div></div></article><article class="video-card"><div class="video-frame"><iframe loading="lazy" src="https://www.youtube.com/embed/i4ovNNF43do" title="MNM Trío - Tordo músico" allow="accelerometer; autoplay; clipboard; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="card-body"><div class="eyebrow">Diego Schissi</div><h3>Tordo músico</h3><p>Obra de Diego Schissi interpretada por MNM Trío.</p><div class="credits">Batería: André Maurel · Guitarra: Juan Nieva · Bajo: Álvaro Medrano</div></div></article><article class="video-card"><div class="video-frame"><iframe loading="lazy" src="https://www.youtube.com/embed/EPgMi-vJnwY" title="MNM Trío - Brooklyn high" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="card-body"><div class="eyebrow">Nelson Faria</div><h3>Brooklyn high</h3><p>Obra del músico brasilero Nelson Faria interpretada por MNM Trío.</p><div class="credits">Batería: André Maurel · Guitarra: Juan Nieva · Bajo: Álvaro Medrano</div></div></article></div></section>
+    <section class="section reveal" id="galeria"><div class="section-heading"><div><div class="eyebrow">03 · Archivo visual</div><h2>Registro en vivo y en ensayo.</h2></div><span class="mono">FOTOS · 01—04</span></div><div class="carousel-shell" tabindex="0" aria-label="Galería de fotos"><div class="carousel-viewport"><div class="carousel-track" id="carousel-track"><figure class="slide slide-grupal"><img src="assets/images/hero/mnm-grupal.webp" alt="MNM Trío tocando en vivo" loading="lazy" width="960" height="1280"><figcaption>MNM Trío · formación completa en vivo</figcaption></figure><figure class="slide slide-maurel"><img src="assets/images/members/mnm-maurel.webp" alt="André Maurel tocando batería" loading="lazy" width="1620" height="1080"><figcaption>André Maurel · batería</figcaption></figure><figure class="slide slide-medrano"><img src="assets/images/members/mnm-medrano.webp" alt="Álvaro Medrano tocando bajo" loading="lazy" width="1080" height="1620"><figcaption>Álvaro Medrano · bajo</figcaption></figure><figure class="slide slide-nieva"><img src="assets/images/members/mnm-nieva.webp" alt="Juan Nieva tocando guitarra" loading="lazy" width="1080" height="1620"><figcaption>Juan Nieva · guitarra</figcaption></figure></div></div><button class="icon-button carousel-control prev" id="carousel-prev" type="button" aria-label="Foto anterior">←</button><button class="icon-button carousel-control next" id="carousel-next" type="button" aria-label="Foto siguiente">→</button><div class="carousel-footer"><div class="dots" id="carousel-dots" role="group" aria-label="Seleccionar foto"></div><span class="mono" id="carousel-count" role="status" aria-live="polite">01 / 04</span></div></div></section>
+    <section class="section reveal" id="banda"><div class="section-heading"><div><div class="eyebrow">04 · La banda</div><h2>Tres lenguajes que se encuentran.</h2></div></div><div class="member-grid"><article class="member-card"><div class="member-photo member-photo--medrano"><img src="assets/images/members/mnm-medrano.webp" alt="Álvaro Medrano tocando bajo" loading="lazy" width="1080" height="1620"></div><div class="card-body"><div class="role">Bajo</div><h3>Álvaro Medrano</h3><p>Bajista y compositor. Su lenguaje combina inventiva rítmica y construcción de climas entre el baile, el movimiento y la exploración sonora.</p></div></article><article class="member-card"><div class="member-photo member-photo--nieva"><img src="assets/images/members/mnm-nieva.webp" alt="Juan Nieva tocando guitarra" loading="lazy" width="1080" height="1620"></div><div class="card-body"><div class="role">Guitarra</div><h3>Juan Nieva</h3><p>Guitarrista y productor. Recorre folklore, rock, tango y jazz con sensibilidad, color y diálogo musical.</p></div></article><article class="member-card"><div class="member-photo member-photo--maurel"><img src="assets/images/members/mnm-maurel.webp" alt="André Maurel tocando batería" loading="lazy" width="1620" height="1080"></div><div class="card-body"><div class="role">Batería</div><h3>André Maurel</h3><p>Baterista y compositor. Su versatilidad rítmica y sensibilidad creativa convierten la batería en un motor expresivo.</p></div></article></div></section>
+    <section class="rider-band reveal" id="rider"><div class="section"><div class="section-heading"><div><div class="eyebrow">05 · Producción</div><h2>Claro para la banda técnica.</h2><p class="lede">Resumen de necesidades para una presentación de 50 a 70 minutos. El detalle completo está en el rider descargable.</p></div><a class="button button-coral" href="rider-tecnico-mnm.pdf" download>Descargar rider PDF ↓</a></div><div class="rider-grid"><div class="rider-item"><strong>Backline</strong><span>Batería completa, guitarra y bajo con amplificación, cables y stands propios.</span></div><div class="rider-item"><strong>PA</strong><span>Sistema orientativo desde 300 W RMS, a confirmar según aforo y venue.</span></div><div class="rider-item"><strong>Monitoreo</strong><span>3 monitores, uno por músico, con conexiones XLR estándar.</span></div><div class="rider-item"><strong>Formato</strong><span>Acústico o amplificado, adaptable al espacio.</span></div></div><table class="input-table"><thead><tr><th>Canal</th><th>Fuente</th><th>Conexión</th></tr></thead><tbody><tr><td>01-06</td><td>Bombo, redoblante, toms, OH L / OH R</td><td>Micrófonos</td></tr><tr><td>07</td><td>Bajo</td><td>DI</td></tr><tr><td>08</td><td>Guitarra</td><td>Mic o DI</td></tr><tr><td>09-10</td><td>Voces opcionales, si el repertorio o la producción las requiere</td><td>Micrófonos</td></tr></tbody></table></div></section>
+    <section class="section reveal" id="recursos"><div class="section-heading"><div><div class="eyebrow">06 · Material</div><h2>Todo lo que necesita producción.</h2><p class="lede">Accesos directos para evaluar, programar y coordinar la fecha sin pedir información por separado.</p></div></div><div class="resource-grid"><article class="resource-card"><div class="eyebrow">Prensa</div><h3>Carpeta completa</h3><p>Fotos, videos y material de prensa reunidos para programadores y medios.</p><a class="button button-primary" href="https://drive.google.com/drive/folders/1pYYdS91ni0eL767dDGwYZU3x_s9TMLy6?usp=drive_link" target="_blank" rel="noopener">Abrir Drive ↗</a></article><article class="resource-card"><div class="eyebrow">EPK</div><h3>Dossier PDF</h3><p>Presentación descargable para reenviar a salas, festivales y equipos de prensa.</p><a class="button" href="Dossier%20MNM.pdf" download>Descargar dossier</a></article><article class="resource-card"><div class="eyebrow">Producción</div><h3>Rider técnico</h3><p>Stage plot, necesidades de PA, monitoreo e input list para el equipo técnico.</p><a class="button" href="rider-tecnico-mnm.pdf" download>Descargar rider</a></article></div></section>
+    <section class="section reveal" id="contacto"><div class="section-heading"><div><div class="eyebrow">07 · Booking</div><h2>Hablemos de la próxima fecha.</h2></div></div><div class="contact-layout"><div class="contact-panel"><div class="eyebrow">Canales oficiales</div><div class="contact-links"><a href="mailto:mnmtrio.contacto@gmail.com">mnmtrio.contacto@gmail.com</a><a href="https://wa.me/5493513257614" target="_blank" rel="noopener">André Maurel · WhatsApp ↗<br><small>+54 9 3513 25-7614</small></a><a href="https://wa.me/5493543516109" target="_blank" rel="noopener">Juan Nieva · WhatsApp ↗<br><small>+54 3 5435 16109</small></a><a href="https://wa.me/5493513874864" target="_blank" rel="noopener">Álvaro Medrano · WhatsApp ↗<br><small>+54 9 3513 87-4864</small></a><a href="https://www.youtube.com/@MNM.Tr%C3%ADo" target="_blank" rel="noopener">YouTube · canal oficial ↗</a><a href="https://www.instagram.com/trio.mnm/" target="_blank" rel="noopener">Instagram · @trio.mnm ↗</a><a href="https://linktr.ee/mnm.trio" target="_blank" rel="noopener">Linktree · MNM Trío ↗</a></div></div><div class="contact-panel"><div class="eyebrow">Consulta de contratación</div><form id="booking-form"><div class="field"><label for="contact-name">Nombre / organización</label><input id="contact-name" name="name" autocomplete="name" required></div><div class="field"><label for="contact-email">Email</label><input id="contact-email" name="email" type="email" autocomplete="email" required></div><div class="field"><label for="contact-message">Fecha, lugar y propuesta</label><textarea id="contact-message" name="message" required></textarea></div><button class="button button-primary" type="submit">Preparar consulta por email →</button><p class="form-help">Este sitio es estático: el botón abre tu aplicación de correo con el mensaje preparado para enviarlo.</p><p class="form-status" id="form-status" role="status" aria-live="polite"></p></form></div></div></section>
+  </main>
+  <footer class="site-footer"><span>MNM Trío · Córdoba, Argentina</span><span class="mono">Jazz · Rock · Improvisación</span></footer>
+  <script>
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem('mnm-theme');
+    if (savedTheme) root.dataset.theme = savedTheme;
+    document.getElementById('theme-toggle').addEventListener('click', () => { const next = root.dataset.theme === 'dark' ? 'light' : 'dark'; root.dataset.theme = next; localStorage.setItem('mnm-theme', next); });
+    const navToggle = document.getElementById('nav-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
+    navToggle.addEventListener('click', () => { const isOpen = mobileNav.classList.toggle('is-open'); navToggle.setAttribute('aria-expanded', String(isOpen)); navToggle.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú'); });
+    mobileNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { mobileNav.classList.remove('is-open'); navToggle.setAttribute('aria-expanded', 'false'); navToggle.setAttribute('aria-label', 'Abrir menú'); }));
+    const track = document.getElementById('carousel-track');
+    const slides = Array.from(track.children); const dots = document.getElementById('carousel-dots'); const count = document.getElementById('carousel-count'); let current = 0; let timer;
+    slides.forEach((_, index) => { const dot = document.createElement('button'); dot.className = 'dot'; dot.type = 'button'; dot.setAttribute('aria-label', `Ver foto ${index + 1}`); dot.addEventListener('click', () => { showSlide(index); restartCarousel(); }); dots.appendChild(dot); });
+    function showSlide(index) { current = (index + slides.length) % slides.length; track.style.transform = `translateX(-${current * 100}%)`; Array.from(dots.children).forEach((dot, i) => { dot.classList.toggle('active', i === current); dot.setAttribute('aria-current', i === current ? 'true' : 'false'); }); count.textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`; }
+    function restartCarousel() { clearInterval(timer); timer = setInterval(() => showSlide(current + 1), 5500); }
+    document.getElementById('carousel-prev').addEventListener('click', () => { showSlide(current - 1); restartCarousel(); }); document.getElementById('carousel-next').addEventListener('click', () => { showSlide(current + 1); restartCarousel(); }); document.querySelector('.carousel-shell').addEventListener('mouseenter', () => clearInterval(timer)); document.querySelector('.carousel-shell').addEventListener('mouseleave', restartCarousel);
+    document.querySelector('.carousel-shell').addEventListener('keydown', event => { if (event.key === 'ArrowLeft') { showSlide(current - 1); restartCarousel(); } else if (event.key === 'ArrowRight') { showSlide(current + 1); restartCarousel(); } });
+    showSlide(0); restartCarousel();
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } }), { threshold: .12 }); document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+    document.getElementById('booking-form').addEventListener('submit', event => { event.preventDefault(); const form = new FormData(event.currentTarget); const subject = encodeURIComponent(`Consulta de contratación - ${form.get('name')}`); const body = encodeURIComponent(`Nombre / organización: ${form.get('name')}\nEmail: ${form.get('email')}\n\nPropuesta:\n${form.get('message')}`); window.location.href = `mailto:mnmtrio.contacto@gmail.com?subject=${subject}&body=${body}`; document.getElementById('form-status').textContent = 'Se abrió tu cliente de email con la consulta lista para enviar.'; });
+  </script>
+</body>
+</html>

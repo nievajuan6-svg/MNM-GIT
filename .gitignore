@@ -1,0 +1,26 @@
+# Archivos del sistema y del editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Variables y configuraciones locales
+.env
+.env.*
+*.local
+
+# Material de trabajo y referencias que no se publica
+docs/reference/
+dossier_jazz_vibe.html
+mnm_preview.html
+mnm_epark_dev_brief.md
+plan_mnm.md
+rider-tecnico-mnm.html
+rider-tecnico-mnm-preview.png
+
+# Capturas y exportaciones de revisión
+*-preview.png
+*.tmp
+*.bak
+
+# No ignorar el PDF final del rider:
+# rider-tecnico-mnm.pdf
