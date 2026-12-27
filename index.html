@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600&amp;display=swap" rel="stylesheet">
   <style>
-    :root { --negro: #000; --claro: #f6f1ea; --durazno: #efb994; --pad: clamp(16px, 1.8vw, 30px); --suave: cubic-bezier(.3, .8, .2, 1); }
+    :root { --negro: #000; --claro: #f6f1ea; --durazno: #efb994; --pad: clamp(16px, 1.8vw, 30px); --barra: 72px; --suave: cubic-bezier(.3, .8, .2, 1); }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; background: var(--negro); }
     body { margin: 0; color: var(--claro); font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-size: 1.3rem; line-height: 1.2; }
@@ -45,7 +45,7 @@
     .grande { display: block; font-weight: 600; font-size: clamp(1.9rem, 3.9vw, 5rem); line-height: .9; white-space: nowrap; letter-spacing: -.015em; text-transform: uppercase; }
 
     .cabeza { position: fixed; z-index: 5; inset: 0 0 auto; display: flex; align-items: start; justify-content: space-between; padding: var(--pad); pointer-events: none; }
-    .cabeza a { pointer-events: auto; }
+    .cabeza button { pointer-events: auto; }
     .logo { opacity: 0; visibility: hidden; transition: opacity .4s, visibility .4s; }
     .pasado .logo { opacity: 1; visibility: visible; }
     .logo img { width: clamp(72px, 7vw, 120px); height: auto; margin: -4px 0 0 -6px; filter: drop-shadow(0 0 10px rgba(0, 0, 0, .5)); }
@@ -64,7 +64,7 @@
     .fin .letras g:nth-child(3) { transition-delay: .7s; }
     .fin .letras g:nth-child(4) { transition-delay: 1.3s; }
     .fin .letras p { transition-delay: 1.9s; }
-    .sonido { position: absolute; left: var(--pad); bottom: var(--pad); width: 52px; height: 52px; display: grid; place-items: center; background: rgba(0, 0, 0, .45); }
+    .sonido { position: absolute; left: var(--pad); bottom: calc(var(--barra) + 4px); width: 52px; height: 52px; display: grid; place-items: center; background: rgba(0, 0, 0, .45); }
     .sonido svg { width: 28px; height: 28px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .sonido:hover { background: var(--durazno); }
     .sonido:hover svg { stroke: #121111; }
@@ -79,7 +79,12 @@
     .tema img, .tema iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
     .tema button { position: absolute; inset: 0; width: 100%; }
     .tema.suena { flex-grow: 6; }
-    .tema.suena button { display: none; }
+    .tema.suena { overflow: visible; }
+    .tema.suena button:not(.cerrar) { display: none; }
+    .tema .cerrar { inset: auto auto calc(100% + 4px) 50%; width: 48px; height: 48px; margin-left: -24px; display: grid; place-items: center; background: rgba(0, 0, 0, .6); }
+    .cerrar svg { width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; }
+    .cerrar:hover { background: var(--durazno); }
+    .cerrar:hover svg { stroke: #121111; }
     @media (hover: hover) and (min-width: 761px) {
       .temas:not(.sonando) .tema:hover { flex-grow: 1.9; }
       .temas:hover .tema:not(:hover, .suena) img { filter: brightness(.5); }
@@ -93,8 +98,8 @@
     .musico img { transition: opacity .45s; }
     .musico.activo img { opacity: 0; }
     .musico.activo { flex-grow: 1.25; }
-    .musico::after { content: ""; position: absolute; inset: 60% 0 0; background: linear-gradient(transparent, rgba(0, 0, 0, .7)); pointer-events: none; }
-    .musico .grande { position: absolute; z-index: 1; left: var(--pad); right: var(--pad); bottom: var(--pad); pointer-events: none; }
+    .musico::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, rgba(0, 0, 0, .75)); pointer-events: none; }
+    .musico .grande { position: absolute; z-index: 1; left: var(--pad); right: var(--pad); bottom: calc(var(--barra) - 4px); pointer-events: none; }
     .musico button { position: absolute; z-index: 2; inset: 0; width: 100%; }
     .musico.activo .grande { color: var(--durazno); }
 
@@ -105,13 +110,13 @@
     .capa > picture > img, .capa > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
     #contacto { position: absolute; bottom: 0; height: 100svh; width: 1px; }
     .contacto::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, rgba(0, 0, 0, .85)); pointer-events: none; }
-    .personas { position: absolute; z-index: 1; inset: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .persona { display: flex; flex-direction: column; justify-content: end; gap: 8px; padding: var(--pad); padding-bottom: 84px; text-decoration: none; transition: background .4s; }
-    .persona:hover .grande { color: var(--durazno); }
-    @media (hover: hover) and (min-width: 761px) { .personas:hover .persona:not(:hover) { background: rgba(0, 0, 0, .6); } }
-    .pie { position: absolute; z-index: 2; inset: auto 0 0; display: flex; flex-wrap: wrap; gap: 6px 26px; padding: 0 var(--pad) var(--pad); }
-    .pie a { text-underline-offset: .2em; text-decoration-thickness: 1px; }
-    .pie a:hover { color: var(--durazno); }
+    /* Enlaces siempre a la vista */
+    .pie { position: fixed; z-index: 4; inset: auto 0 0; height: var(--barra); display: flex; align-items: center; gap: 30px; padding: 14px var(--pad) 0; background: linear-gradient(transparent, rgba(0, 0, 0, .8) 60%); pointer-events: none; }
+    .pie button { pointer-events: auto; padding: 10px 0; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+    .pie button { transform-origin: 0 0; }
+    .pie.crecida { height: auto; justify-content: space-between; gap: 0; padding: 12vw var(--pad) 1.4vw; font-size: 4.3vw; line-height: 1; letter-spacing: -.015em; }
+    .pie.crecida button { padding: 0; text-decoration-thickness: 2px; }
+    .pie button:hover { color: var(--durazno); }
 
     /* Celular: nadie recortado. Cada foto se ve entera, una debajo de la otra */
     @media (max-width: 760px), (max-aspect-ratio: 1) {
@@ -123,6 +128,7 @@
       .temas, .temas.sonando { height: auto; }
       .temas, .trio { flex-direction: column; }
       .tema, .tema.suena { flex: none; width: 100%; }
+      .temas.sonando { padding-top: 76px; }
       .trio { height: auto; }
       .musico, .musico.activo { flex: none; width: 100%; aspect-ratio: 4 / 5; }
       .musico img { object-position: 50% 30%; }
@@ -133,12 +139,11 @@
       .capa > picture > img { height: auto; }
       .capa:first-child > picture > img { aspect-ratio: 4 / 5; object-position: 50% 100%; }
       .contacto::after { inset: 70% 0 0; }
-      .personas { inset: 0 0 auto; padding: 74px 0 40px; display: block; background: linear-gradient(rgba(0, 0, 0, .5) 75%, transparent); }
-      .persona { flex-direction: row; align-items: baseline; justify-content: space-between; padding: 7px var(--pad); }
-      .persona .grande { font-size: clamp(1.9rem, 8.4vw, 4rem); }
-      .pie { justify-content: space-between; gap: 4px 0; padding-bottom: 16px; font-size: 1.1rem; }
+          .musico .grande { bottom: 14px; }
+      .pie { justify-content: space-between; gap: 0; font-size: min(1.15rem, 4.1vw); }
+      .pie.crecida { flex-wrap: wrap; justify-content: start; gap: 2.4vw 5vw; padding: 24vw var(--pad) 5vw; font-size: 11vw; }
     }
-    @media (max-height: 480px) and (min-aspect-ratio: 1) { body { font-size: 1.05rem; } .grande { font-size: 2.2rem; } .persona { padding-bottom: 54px; } .letras svg { width: 80svh; } }
+    @media (max-height: 480px) and (min-aspect-ratio: 1) { .tema .cerrar { inset: 4px auto auto 50%; } body { font-size: 1.05rem; } .grande { font-size: 2.2rem; } .letras svg { width: 80svh; } }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
     /* --- Modo edición (se activa con index.html?editar) --- */
     #editor-bar { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 1000; display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #111a1d; color: #f4f0e8; border: 1px solid rgba(244,240,232,.25); border-radius: 12px; box-shadow: 0 12px 40px rgba(0,0,0,.45); font: 600 .85rem "Barlow Condensed", sans-serif; max-width: calc(100vw - 24px); }
@@ -153,7 +158,7 @@
   </style>
 </head>
 <body>
-  <header class="cabeza"><a class="logo" href="#inicio"><img src="assets/branding/mnm-logo-white.svg" alt="MNM Trío" width="363" height="258"></a><a class="ir" href="#contacto">CONTACTO</a></header>
+  <header class="cabeza"><button class="logo" type="button" data-ir="#inicio" aria-label="Volver al inicio"><img src="assets/branding/mnm-logo-white.svg" alt="MNM Trío" width="363" height="258"></button><button class="ir" type="button" data-ir="#contacto">CONTACTO</button></header>
   <main id="main">
     <section class="entrada" id="inicio">
       <video id="fragmento" playsinline preload="auto" aria-label="MNM Trío tocando ATENTO"></video>
@@ -177,13 +182,12 @@
         <div class="capa"><picture><img src="assets/images/hero/trio-abajo-1100.webp" srcset="assets/images/hero/trio-abajo-1100.webp 1100w, assets/images/hero/trio-abajo-2200.webp 2200w" sizes="100vw" alt="MNM Trío" width="2200" height="1174"></picture></div>
         <div class="capa"><picture><img src="assets/images/gallery/mnm-chapa-02-900.webp" srcset="assets/images/gallery/mnm-chapa-02-900.webp 900w, assets/images/gallery/mnm-chapa-02-1800.webp 1800w" sizes="100vw" alt="MNM Trío" width="1800" height="1200"></picture></div>
         <div class="capa contacto"><picture><source media="(max-width: 760px), (max-aspect-ratio: 1)" srcset="assets/images/gallery/mnm-ronda-1200.webp" width="1200" height="2133"><img src="assets/images/hero/mnm-banco-2000.webp" alt="" width="2000" height="1125"></picture>
-          <div class="personas"><a class="persona" href="https://wa.me/5493513874864?text=Hola%2C%20quiero%20consultar%20por%20una%20fecha%20de%20MNM%20Tr%C3%ADo." target="_blank" rel="noopener"><span class="grande">Álvaro Medrano</span><span>WhatsApp</span></a><a class="persona" href="https://wa.me/5493513257614?text=Hola%2C%20quiero%20consultar%20por%20una%20fecha%20de%20MNM%20Tr%C3%ADo." target="_blank" rel="noopener"><span class="grande">André Maurel</span><span>WhatsApp</span></a><a class="persona" href="https://wa.me/5493543516109?text=Hola%2C%20quiero%20consultar%20por%20una%20fecha%20de%20MNM%20Tr%C3%ADo." target="_blank" rel="noopener"><span class="grande">Juan Nieva</span><span>WhatsApp</span></a></div>
-          <footer class="pie"><a href="mailto:mnmtrio.contacto@gmail.com">Email</a><a href="https://www.instagram.com/trio.mnm/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@MNM.Tr%C3%ADo" target="_blank" rel="noopener">YouTube</a><a href="rider-tecnico-mnm.pdf" download="">Rider</a><a href="Dossier%20MNM.pdf" download="">Dossier</a><a href="https://drive.google.com/drive/folders/1pYYdS91ni0eL767dDGwYZU3x_s9TMLy6?usp=drive_link" target="_blank" rel="noopener">Prensa</a></footer>
         </div>
       </div>
       <span id="contacto"></span>
     </section>
   </main>
+  <footer class="pie"><button type="button" role="link" data-ir="https://wa.me/5493513257614?text=Hola%2C%20quiero%20consultar%20por%20una%20fecha%20de%20MNM%20Tr%C3%ADo.">WhatsApp</button><button type="button" role="link" data-ir="mailto:mnmtrio.contacto@gmail.com">Email</button><button type="button" role="link" data-ir="https://www.instagram.com/trio.mnm/">Instagram</button><button type="button" role="link" data-ir="https://www.youtube.com/@MNM.Tr%C3%ADo">YouTube</button><button type="button" role="link" data-ir="rider-tecnico-mnm.pdf" data-bajar="">Rider</button><button type="button" role="link" data-ir="Dossier%20MNM.pdf" data-bajar="">Dossier</button><button type="button" role="link" data-ir="https://drive.google.com/drive/folders/1pYYdS91ni0eL767dDGwYZU3x_s9TMLy6?usp=drive_link">Prensa</button></footer>
   <script>
     const $$ = (s, d = document) => Array.from(d.querySelectorAll(s)), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const celu = matchMedia('(max-width: 760px), (max-aspect-ratio: 1)');
@@ -215,7 +219,7 @@
     /* Temas */
     const temas = document.getElementById('temas'), fondos = $$('.fondo'), lista = $$('.tema');
     const fondo = n => fondos.forEach((f, i) => f.classList.toggle('ver', i === n));
-    function callar() { lista.forEach(t => { t.classList.remove('suena'); t.querySelector('iframe')?.remove(); }); temas.classList.remove('sonando'); }
+    function callar() { lista.forEach(t => { t.classList.remove('suena'); t.querySelector('iframe')?.remove(); t.querySelector('.cerrar')?.remove(); }); temas.classList.remove('sonando'); }
     lista.forEach((t, n) => {
       t.addEventListener('pointerenter', () => { if (!temas.classList.contains('sonando')) fondo(n); });
       t.querySelector('button').addEventListener('click', () => {
@@ -223,9 +227,46 @@
         // YouTube no reproduce incrustado al abrir el archivo desde el disco: ahí se abre en YouTube
         if (location.protocol === 'file:') { window.open('https://www.youtube.com/watch?v=' + t.dataset.yt, '_blank', 'noopener'); return; }
         callar(); fondo(n); t.classList.add('suena'); temas.classList.add('sonando');
-        const f = document.createElement('iframe'); f.src = 'https://www.youtube.com/embed/' + t.dataset.yt + '?autoplay=1&rel=0&playsinline=1'; f.title = t.dataset.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; web-share; fullscreen'; f.referrerPolicy = 'strict-origin-when-cross-origin'; t.append(f);
+        const f = document.createElement('iframe'); f.src = 'https://www.youtube.com/embed/' + t.dataset.yt + '?autoplay=1&rel=0&playsinline=1'; f.title = t.dataset.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; web-share; fullscreen'; f.referrerPolicy = 'strict-origin-when-cross-origin'; 
+        const x = document.createElement('button'); x.type = 'button'; x.className = 'cerrar'; x.setAttribute('aria-label', 'Cerrar video'); x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>'; x.addEventListener('click', () => { callar(); t.querySelector('button').focus({ preventScroll: true }); });
+        t.append(f, x);
       });
     });
+
+    temas.addEventListener('click', e => { if (e.target === temas || e.target.matches('.fondo')) callar(); });
+    addEventListener('keydown', e => { if (e.key === 'Escape') callar(); });
+
+    /* WhatsApp y mail */
+    // Botones en vez de enlaces: así el navegador no muestra la dirección abajo al pasar el mouse
+    const compu = matchMedia('(hover: hover) and (pointer: fine)');
+    $$('[data-ir]').forEach(b => b.addEventListener('click', () => {
+      if (editando()) return;
+      const ir = b.dataset.ir;
+      if (ir[0] === '#') document.querySelector(ir).scrollIntoView();
+      // En el celular se abre la app de mail; en la computadora, un mensaje nuevo en Gmail, que no depende de tener un programa instalado
+      else if (ir.startsWith('mailto:')) { if (compu.matches) window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(ir.slice(7)), '_blank', 'noopener'); else location.href = ir; }
+      else if ('bajar' in b.dataset) { const a = document.createElement('a'); a.href = ir; a.download = ''; a.click(); }
+      else window.open(ir, '_blank', 'noopener');
+    }));
+
+    /* Al llegar abajo de todo la barra crece: cada palabra viaja de su lugar chico al grande */
+    const pie = document.querySelector('.pie');
+    function crecer(si) {
+      if (pie.classList.contains('crecida') === si) return;
+      const bs = Array.from(pie.children), antes = bs.map(b => b.getBoundingClientRect());
+      bs.forEach(b => b.getAnimations().forEach(a => a.cancel()));
+      pie.classList.toggle('crecida', si);
+      if (quieto) return;
+      bs.forEach((b, i) => {
+        const a = antes[i], d = b.getBoundingClientRect();
+        b.animate([{ transform: `translate(${a.left - d.left}px, ${a.top - d.top}px) scale(${a.width / d.width})` }, { transform: 'none' }], { duration: si ? 750 : 450, delay: (si !== celu.matches ? bs.length - 1 - i : i) * 40, easing: 'cubic-bezier(.2, .8, .2, 1)', fill: 'backwards' });
+      });
+    }
+    function final() {
+      const falta = document.documentElement.scrollHeight - innerHeight - scrollY;
+      if (falta < innerHeight * .12) crecer(true); else if (falta > innerHeight * .2) crecer(false);
+    }
+    addEventListener('scroll', final, { passive: true }); addEventListener('resize', final); final();
 
     /* Los tres */
     const musicos = $$('.musico');
@@ -261,7 +302,7 @@
   <script>
     /* ===== Editor de textos: abrir con index.html?editar (o Ctrl+Shift+E) ===== */
     (function () {
-      const EDITABLE = '.grande,.letras p,.persona span,.pie a';
+      const EDITABLE = '.musico .grande,.letras p,.pie button';
       let bar = null, handle = null, dirty = false;
 
       function targets() {
@@ -278,9 +319,10 @@
       function serialize() {
         const clone = document.documentElement.cloneNode(true);
         clone.querySelector('#editor-bar')?.remove();
+        clone.querySelector('.pie')?.classList.remove('crecida');
         clone.querySelectorAll('.capa').forEach(x => x.removeAttribute('style'));
         clone.querySelectorAll('.musico').forEach(x => { x.classList.remove('activo'); x.removeAttribute('data-si'); });
-        clone.querySelectorAll('.tema iframe').forEach(x => x.remove()); clone.querySelectorAll('.temas, .tema').forEach(x => x.classList.remove('sonando', 'suena'));
+        clone.querySelectorAll('.tema iframe, .cerrar').forEach(x => x.remove()); clone.querySelectorAll('.temas, .tema').forEach(x => x.classList.remove('sonando', 'suena'));
         clone.querySelectorAll('.fondo').forEach((x, i) => x.classList.toggle('ver', i === 0));
         clone.querySelector('.entrada')?.classList.remove('fin', 'con-sonido'); clone.querySelector('#fragmento')?.removeAttribute('src');
         clone.querySelector('body').removeAttribute('class');
