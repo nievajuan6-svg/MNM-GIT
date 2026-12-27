@@ -1,21 +1,21 @@
 <!doctype html>
-<html lang="es" data-theme="dark"><head>
+<html lang="es"><head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="MNM Trío, jazz rock fusión desde Córdoba, Argentina.">
-  <meta property="og:title" content="MNM Trío | Jazz rock fusión">
-  <meta property="og:description" content="Música, videos, rider técnico y contrataciones de MNM Trío.">
+  <meta name="description" content="Trío instrumental de Córdoba, Argentina. Jazz/Rock Fusion.">
+  <meta property="og:title" content="MNM Trío | Jazz/Rock Fusion">
+  <meta property="og:description" content="Trío instrumental de Córdoba, Argentina. Jazz/Rock Fusion.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
-  <title>MNM Trío | Jazz rock fusión</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b1012'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='%23e48767' text-anchor='middle'%3EMNM%3C/text%3E%3C/svg%3E">
+  <title>MNM Trío | Jazz/Rock Fusion</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23121111'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='%23efb994' text-anchor='middle'%3EMNM%3C/text%3E%3C/svg%3E">
   <!-- Cuando haya dominio definitivo: agregar <link rel="canonical">, og:url, og:image, twitter:card+image y "url"/"image" en el JSON-LD de abajo (todos requieren URL absoluta). -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "MusicGroup",
     "name": "MNM Trío",
-    "genre": ["Jazz", "Jazz fusion", "Rock"],
+    "genre": ["Jazz", "Jazz fusion", "Rock", "Latin American folk"],
     "foundingLocation": { "@type": "Place", "name": "Córdoba, Argentina" },
     "member": [
       { "@type": "Person", "name": "Álvaro Medrano" },
@@ -31,138 +31,111 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600&amp;display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg: #0b1012; --surface: #111a1d; --surface-raised: #182326; --ink: #f4f0e8;
-      --muted: #a6b0ae; --line: rgba(244,240,232,.14); --teal: #72c4be; --coral: #e48767;
-      --yellow: #e6c76a; --shadow: 0 22px 70px rgba(0,0,0,.24); --radius: 12px;
-    }
-    [data-theme="light"] { --bg: #f1efe9; --surface: #fffdf8; --surface-raised: #e7efec; --ink: #17272b; --muted: #5d6d6c; --line: rgba(23,39,43,.16); --teal: #287c7e; --coral: #bd573d; --yellow: #a1771d; --shadow: 0 18px 48px rgba(32,50,49,.12); }
+    :root { --negro: #000; --claro: #f6f1ea; --durazno: #efb994; --pad: clamp(16px, 1.8vw, 30px); --suave: cubic-bezier(.3, .8, .2, 1); }
     * { box-sizing: border-box; }
-    figure { margin: 0; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif; line-height: 1.6; overflow-x: hidden; transition: background .3s, color .3s; }
+    html { scroll-behavior: smooth; background: var(--negro); }
+    body { margin: 0; color: var(--claro); font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-size: 1.3rem; line-height: 1.2; }
     a { color: inherit; }
-    .mono, .eyebrow { font-family: "DM Mono", monospace; }
-    .eyebrow { color: var(--teal); font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; }
-    .site-header { position: fixed; inset: 0 0 auto; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
-    .nav { max-width: 1180px; margin: auto; min-height: 72px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
-    .brand { font-weight: 800; letter-spacing: .08em; text-decoration: none; }
-    .nav-actions { display: flex; align-items: center; gap: 8px; }
-    .brand { display: inline-flex; align-items: center; }
-    .brand img { height: 46px; width: auto; display: block; }
-    .brand .logo-on-light { display: none; }
-    [data-theme="light"] .brand .logo-on-dark { display: none; }
-    [data-theme="light"] .brand .logo-on-light { display: block; }
-    .hero h1.hero-logo { margin: 18px 0 22px; line-height: 0; letter-spacing: 0; }
-    .hero-logo img { width: clamp(240px, 36vw, 440px); height: auto; display: block; }
-    .nav-links { display: flex; gap: 22px; align-items: center; font-size: .86rem; }
-    .nav-links a { text-decoration: none; color: var(--muted); }
-    .nav-links a:hover { color: var(--teal); }
-    .nav-toggle { display: none; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 7px; background: transparent; color: var(--ink); cursor: pointer; font-size: 1.1rem; }
-    .theme-button, .icon-button { width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; }
-    .theme-button:hover, .icon-button:hover { border-color: var(--teal); color: var(--teal); }
-    .nav-toggle:hover { border-color: var(--teal); color: var(--teal); }
-    .mobile-nav { display: none; max-width: 1180px; margin: 0 auto; padding: 0 24px 18px; }
-    .mobile-nav a { display: block; padding: 10px 0; color: var(--muted); text-decoration: none; border-top: 1px solid var(--line); }
-    .mobile-nav a:hover { color: var(--teal); }
-    main { overflow: hidden; }
-    .hero { min-height: 92vh; padding: 124px 24px 72px; display: grid; align-items: end; position: relative; isolation: isolate; overflow: hidden; background: var(--bg); }
-    .hero-bg { position: absolute; inset: 0; z-index: -2; }
-    .hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; filter: contrast(1.05) saturate(.75); }
-    .hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(5,7,8,.92) 0%, rgba(5,7,8,.82) 32%, rgba(5,7,8,.4) 58%, rgba(5,7,8,.08) 78%), linear-gradient(180deg, rgba(5,7,8,.1) 0%, rgba(5,7,8,.35) 55%, rgba(5,7,8,.88) 100%); }
-    [data-theme="light"] .hero-bg::after { background: linear-gradient(100deg, rgba(9,13,14,.92) 0%, rgba(9,13,14,.82) 32%, rgba(9,13,14,.42) 58%, rgba(9,13,14,.1) 78%), linear-gradient(180deg, rgba(9,13,14,.12) 0%, rgba(9,13,14,.38) 55%, rgba(9,13,14,.9) 100%); }
-    .hero-inner { width: min(820px, 100%); min-width: 0; margin: 0 auto 0 0; }
-    .hero-copy { position: relative; z-index: 2; min-width: 0; }
-    .hero h1 { max-width: 780px; margin: 18px 0 12px; font-size: clamp(3.8rem, 11vw, 9.5rem); line-height: .88; letter-spacing: -.08em; color: #f4f0e8; }
-    .hero h1 span { color: var(--coral); }
-    .hero-lead { max-width: 540px; margin: 0 0 30px; font-size: 1.18rem; color: rgba(244,240,232,.82); overflow-wrap: anywhere; }
-    .hero-actions, .button-row { display: flex; flex-wrap: wrap; gap: 12px; }
-    .hero .button { border-color: rgba(244,240,232,.35); color: #f4f0e8; }
-    .hero .button:hover { border-color: var(--teal); }
-    .button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 18px; border: 1px solid var(--line); border-radius: 7px; text-decoration: none; font-size: .88rem; font-weight: 700; cursor: pointer; background: transparent; color: var(--ink); }
-    .button:hover { transform: translateY(-2px); border-color: var(--teal); }
-    .button-primary { background: var(--teal); color: #092022; border-color: var(--teal); }
-    .button-coral { background: var(--coral); color: #24120d; border-color: var(--coral); }
-    .section { max-width: 1180px; margin: auto; padding: 104px 24px; }
-    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 28px; margin-bottom: 38px; }
-    h2 { max-width: 650px; margin: 8px 0 0; font-size: clamp(2rem, 5vw, 4rem); line-height: 1; letter-spacing: -.06em; }
-    h3 { margin: 0 0 8px; line-height: 1.15; }
-    .lede { max-width: 650px; color: var(--muted); }
-    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 64px; align-items: start; }
-    .about-copy { font-size: 1.08rem; }
-    .about-copy p { margin: 0 0 20px; }
-    .fact-list { border-top: 1px solid var(--line); }
-    .fact { display: flex; justify-content: space-between; gap: 20px; padding: 15px 0; border-bottom: 1px solid var(--line); font-size: .9rem; }
-    .fact span { color: var(--muted); text-align: right; }
-    .video-grid, .member-grid, .resource-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .video-card, .member-card, .resource-card, .contact-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
-    .video-frame { aspect-ratio: 16 / 9; background: #050708; }
-    .video-frame { position: relative; }
-    .video-facade { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: #050708; cursor: pointer; display: block; }
-    .video-facade img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .85; transition: opacity .25s; }
-    .video-facade:hover img { opacity: 1; }
-    .video-facade .play { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; display: grid; place-items: center; padding-left: 4px; background: var(--coral); color: #24120d; font-size: 1.3rem; box-shadow: 0 8px 28px rgba(0,0,0,.5); }
-    .video-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
-    .card-body { padding: 20px; }
-    .card-body p { color: var(--muted); font-size: .86rem; margin: 7px 0 0; }
-    .credits { color: var(--muted); font-size: .75rem; margin-top: 14px; }
-    .carousel-shell { position: relative; }
-    .carousel-viewport { overflow: hidden; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
-    .carousel-track { display: flex; transition: transform .65s cubic-bezier(.22,.61,.36,1); }
-    .slide { min-width: 100%; aspect-ratio: 16 / 9; position: relative; overflow: hidden; background: var(--surface-raised); isolation: isolate; }
-    .slide::before, .member-photo--maurel::before { content: ""; position: absolute; inset: -18px; z-index: -1; background-position: center; background-size: cover; filter: blur(18px) brightness(.48) saturate(.8); transform: scale(1.08); }
-    .slide-grupal::before { background-image: url("assets/images/hero/mnm-grupal.webp"); }
-    .slide-maurel::before { background-image: url("assets/images/members/mnm-maurel.webp"); }
-    .slide-medrano::before { background-image: url("assets/images/members/mnm-medrano.webp"); }
-    .slide-nieva::before { background-image: url("assets/images/members/mnm-nieva.webp"); }
-    .slide img { position: relative; z-index: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
-    .slide figcaption { position: absolute; inset: auto 0 0; padding: 48px 24px 20px; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.72)); font-size: .86rem; }
-    .carousel-control { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; background: rgba(11,16,18,.72); color: #fff; border-color: rgba(255,255,255,.35); }
-    .carousel-control.prev { left: 14px; } .carousel-control.next { right: 14px; }
-    .carousel-footer { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding-top: 14px; }
-    .dots { display: flex; gap: 6px; }
-    .dot { width: 28px; height: 4px; padding: 0; border: 0; background: var(--line); cursor: pointer; } .dot.active { background: var(--coral); }
-    .member-card { overflow: hidden; }
-    .member-photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--surface-raised); }
-    .member-photo img { position: relative; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; filter: saturate(.75); transition: transform .5s; }
-    .member-photo--maurel { isolation: isolate; }
-    .member-photo--maurel::before { background-image: url("assets/images/members/mnm-maurel.webp"); }
-    .member-photo--maurel img { object-fit: contain; }
-    .member-card:hover img { transform: scale(1.04); }
-    .role { color: var(--coral); font-family: "DM Mono", monospace; font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; }
-    .rider-band { background: var(--surface-raised); border-block: 1px solid var(--line); }
-    .rider-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-    .rider-item { padding: 22px; background: var(--surface); }
-    .rider-item strong { display: block; font-family: "DM Mono", monospace; color: var(--teal); font-size: .72rem; text-transform: uppercase; margin-bottom: 8px; }
-    .rider-item span { font-size: .9rem; color: var(--muted); }
-    .input-table { width: 100%; margin-top: 18px; border-collapse: collapse; font-size: .85rem; background: var(--surface); border: 1px solid var(--line); }
-    .input-table th, .input-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--line); }
-    .input-table th { color: var(--teal); font-family: "DM Mono", monospace; font-size: .7rem; text-transform: uppercase; }
-    .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .contact-panel { padding: 28px; }
-    .resource-card { padding: 24px; }
-    .resource-card p { min-height: 48px; color: var(--muted); font-size: .88rem; }
-    .contact-panel form { margin-top: 12px; }
-    .field { margin-bottom: 15px; }
-    .field label { display: block; margin-bottom: 6px; color: var(--muted); font-size: .78rem; }
-    .field input, .field textarea { width: 100%; padding: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 6px; font: inherit; }
-    .field textarea { min-height: 120px; resize: vertical; }
-    .contact-links { display: grid; gap: 12px; margin-top: 22px; }
-    .contact-links a { padding-bottom: 10px; border-bottom: 1px solid var(--line); color: var(--muted); text-decoration: none; }
-    .contact-links a:hover { color: var(--teal); }
-    .site-footer { max-width: 1180px; padding: 30px 24px 48px; margin: auto; display: flex; justify-content: space-between; gap: 20px; color: var(--muted); font-size: .76rem; border-top: 1px solid var(--line); }
-    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s, transform .7s; } .reveal.visible { opacity: 1; transform: none; }
-    .skip-link { position: absolute; top: -48px; left: 12px; z-index: 100; padding: 10px 16px; background: var(--teal); color: #092022; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: .85rem; transition: top .2s; }
-    .skip-link:focus { top: 12px; }
-    .form-status { min-height: 1.2em; margin-top: 10px; font-size: .82rem; color: var(--teal); }
-    .form-help { margin: 8px 0 0; color: var(--muted); font-size: .78rem; }
-    @media (max-width: 850px) { .nav-links { display: none; } .nav-toggle { display: block; } .mobile-nav.is-open { display: block; } .about-grid, .contact-layout { grid-template-columns: 1fr; gap: 34px; } .hero-lead { max-width: 100%; } .hero-actions { display: grid; grid-template-columns: 1fr; max-width: 360px; } .hero-actions .button { width: 100%; } .hero-bg img { object-position: 42% 26%; } .hero-bg::after { background: linear-gradient(180deg, rgba(5,7,8,.28) 0%, rgba(5,7,8,.55) 40%, rgba(5,7,8,.94) 78%); } [data-theme="light"] .hero-bg::after { background: linear-gradient(180deg, rgba(9,13,14,.32) 0%, rgba(9,13,14,.58) 40%, rgba(9,13,14,.95) 78%); } .video-grid, .member-grid, .resource-grid { grid-template-columns: 1fr 1fr; } .rider-grid { grid-template-columns: repeat(2, 1fr); } .section-heading { display: block; } }
-    @media (max-width: 560px) { .hero { min-height: 86vh; padding: 98px 18px 72px; } .hero-inner { width: 100%; gap: 28px; } .hero h1 { font-size: 4.3rem; } .hero-bg img { object-position: 38% 24%; } .hero-actions { display: grid; grid-template-columns: 1fr; } .hero-actions .button { width: 100%; } .section { padding: 76px 18px; } .nav { padding: 0 18px; } .mobile-nav { padding-inline: 18px; } .video-grid, .member-grid, .resource-grid, .rider-grid { grid-template-columns: 1fr; } .slide { aspect-ratio: 4 / 3; } .carousel-control { width: 36px; height: 36px; } .site-footer { display: block; } }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+    button { font: inherit; color: inherit; border: 0; padding: 0; background: none; cursor: pointer; text-align: left; }
+    p, h1 { margin: 0; }
+    img, video { display: block; }
+    :focus-visible { outline: 3px solid var(--durazno); outline-offset: -3px; }
+    .grande { display: block; font-weight: 600; font-size: clamp(1.9rem, 3.9vw, 5rem); line-height: .9; white-space: nowrap; letter-spacing: -.015em; text-transform: uppercase; }
+
+    .cabeza { position: fixed; z-index: 5; inset: 0 0 auto; display: flex; align-items: start; justify-content: space-between; padding: var(--pad); pointer-events: none; }
+    .cabeza a { pointer-events: auto; }
+    .logo { opacity: 0; visibility: hidden; transition: opacity .4s, visibility .4s; }
+    .pasado .logo { opacity: 1; visibility: visible; }
+    .logo img { width: clamp(72px, 7vw, 120px); height: auto; margin: -4px 0 0 -6px; filter: drop-shadow(0 0 10px rgba(0, 0, 0, .5)); }
+    .ir { padding: 12px 20px 13px; background: var(--durazno); color: #121111; font-weight: 600; line-height: 1; text-decoration: none; }
+    .ir:hover { background: var(--claro); }
+
+    /* Entrada: un fragmento de ATENTO que se va a negro y deja las letras */
+    .entrada { position: relative; height: 100svh; overflow: hidden; background: #000; cursor: pointer; }
+    .entrada video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+    .letras { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(14px, 2.4vh, 30px); pointer-events: none; }
+    .letras svg { width: min(58vw, 96svh); height: auto; }
+    .letras g, .letras p { opacity: 0; }
+    .letras p { font-weight: 600; font-size: clamp(1.3rem, 2.1vw, 2.4rem); letter-spacing: .06em; }
+    .fin .letras g, .fin .letras p { opacity: 1; transition: opacity .9s; }
+    .fin .letras g:nth-child(2) { transition-delay: .35s; }
+    .fin .letras g:nth-child(3) { transition-delay: .7s; }
+    .fin .letras g:nth-child(4) { transition-delay: 1.3s; }
+    .fin .letras p { transition-delay: 1.9s; }
+    .sonido { position: absolute; left: var(--pad); bottom: var(--pad); width: 52px; height: 52px; display: grid; place-items: center; background: rgba(0, 0, 0, .45); }
+    .sonido svg { width: 28px; height: 28px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .sonido:hover { background: var(--durazno); }
+    .sonido:hover svg { stroke: #121111; }
+    .entrada:not(.con-sonido) .on, .entrada.con-sonido .off { display: none; }
+
+    /* Temas: las tres portadas en fila; la elegida crece y el video suena ahí mismo */
+    .temas { position: relative; height: 72svh; display: flex; align-items: center; overflow: hidden; background: #000; transition: height .6s var(--suave); }
+    .temas.sonando { height: 100svh; }
+    .temas .fondo { position: absolute; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); object-fit: cover; filter: blur(26px) brightness(.55); opacity: 0; transition: opacity .7s; }
+    .temas .fondo.ver { opacity: 1; }
+    .tema { position: relative; flex: 1 1 0; min-width: 0; aspect-ratio: 16 / 9; overflow: hidden; background: #000; transition: flex-grow .6s var(--suave); }
+    .tema img, .tema iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+    .tema button { position: absolute; inset: 0; width: 100%; }
+    .tema.suena { flex-grow: 6; }
+    .tema.suena button { display: none; }
+    @media (hover: hover) and (min-width: 761px) {
+      .temas:not(.sonando) .tema:hover { flex-grow: 1.9; }
+      .temas:hover .tema:not(:hover, .suena) img { filter: brightness(.5); }
+      .tema img { transition: filter .4s; }
+    }
+
+    /* Los tres: la cara, y al pasar el mouse o tocar, tocando */
+    .trio { display: flex; height: 100svh; }
+    .musico { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; transition: flex-grow .6s var(--suave); }
+    .musico video, .musico img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .musico img { transition: opacity .45s; }
+    .musico.activo img { opacity: 0; }
+    .musico.activo { flex-grow: 1.25; }
+    .musico::after { content: ""; position: absolute; inset: 60% 0 0; background: linear-gradient(transparent, rgba(0, 0, 0, .7)); pointer-events: none; }
+    .musico .grande { position: absolute; z-index: 1; left: var(--pad); right: var(--pad); bottom: var(--pad); pointer-events: none; }
+    .musico button { position: absolute; z-index: 2; inset: 0; width: 100%; }
+    .musico.activo .grande { color: var(--durazno); }
+
+    /* Grupales: la pantalla queda quieta y cada foto entra en tres columnas a medida que se baja */
+    .grupales { position: relative; height: 480svh; }
+    .grupales .quieta { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+    .capa { position: absolute; inset: 0; }
+    .capa > picture > img, .capa > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+    #contacto { position: absolute; bottom: 0; height: 100svh; width: 1px; }
+    .contacto::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, rgba(0, 0, 0, .85)); pointer-events: none; }
+    .personas { position: absolute; z-index: 1; inset: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .persona { display: flex; flex-direction: column; justify-content: end; gap: 8px; padding: var(--pad); padding-bottom: 84px; text-decoration: none; transition: background .4s; }
+    .persona:hover .grande { color: var(--durazno); }
+    @media (hover: hover) and (min-width: 761px) { .personas:hover .persona:not(:hover) { background: rgba(0, 0, 0, .6); } }
+    .pie { position: absolute; z-index: 2; inset: auto 0 0; display: flex; flex-wrap: wrap; gap: 6px 26px; padding: 0 var(--pad) var(--pad); }
+    .pie a { text-underline-offset: .2em; text-decoration-thickness: 1px; }
+    .pie a:hover { color: var(--durazno); }
+
+    @media (max-width: 760px), (max-aspect-ratio: 1) {
+      body { font-size: 1.2rem; }
+      .letras svg { width: 78vw; }
+      .temas, .temas.sonando { height: auto; padding: 78px 0 0; }
+      .temas, .trio { flex-direction: column; }
+      .tema, .tema.suena { flex: none; width: 100%; }
+      .musico { width: 100%; }
+      .musico img { object-position: 50% 17%; }
+      .musico:last-child img { object-position: 50% 14%; }
+      .musico video { object-position: 50% var(--foco); }
+      .grande { font-size: clamp(2.4rem, 11.5vw, 5rem); }
+      .grupales { height: 330svh; }
+      .solo-ancho, .contacto > img { display: none; }
+      .contacto::after { display: none; }
+      .personas { grid-template: repeat(3, minmax(0, 1fr)) / minmax(0, 1fr); }
+      .persona { padding-bottom: 14px; background: linear-gradient(transparent 35%, rgba(0, 0, 0, .75)), url("assets/images/hero/mnm-banco-2000.webp") var(--x) var(--y, 12%) / auto 190%; }
+      .persona:last-child { padding-bottom: 60px; background-image: linear-gradient(transparent 42%, rgba(0, 0, 0, .9) 88%), url("assets/images/hero/mnm-banco-2000.webp"); }
+      .pie { justify-content: space-between; gap: 4px 0; padding-bottom: 14px; font-size: 1.1rem; }
+    }
+    @media (max-height: 480px) and (min-aspect-ratio: 1) { body { font-size: 1.05rem; } .grande { font-size: 2.2rem; } .persona { padding-bottom: 54px; } .letras svg { width: 80svh; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
     /* --- Modo edición (se activa con index.html?editar) --- */
-    #editor-bar { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 1000; display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #111a1d; color: #f4f0e8; border: 1px solid rgba(244,240,232,.25); border-radius: 12px; box-shadow: 0 12px 40px rgba(0,0,0,.45); font: 600 .85rem Manrope, sans-serif; max-width: calc(100vw - 24px); }
+    #editor-bar { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 1000; display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #111a1d; color: #f4f0e8; border: 1px solid rgba(244,240,232,.25); border-radius: 12px; box-shadow: 0 12px 40px rgba(0,0,0,.45); font: 600 .85rem "Barlow Condensed", sans-serif; max-width: calc(100vw - 24px); }
     #editor-bar button { padding: 9px 14px; border-radius: 7px; border: 1px solid rgba(244,240,232,.3); background: transparent; color: #f4f0e8; font: inherit; cursor: pointer; }
     #editor-bar button:hover { border-color: #72c4be; }
     #editor-bar #ed-save { background: #72c4be; color: #092022; border-color: #72c4be; }
@@ -171,51 +144,111 @@
     body.editing [contenteditable="true"] { outline: 1px dashed rgba(114,196,190,.45); outline-offset: 3px; cursor: text; min-width: 1ch; }
     body.editing [contenteditable="true"]:hover { outline-color: #72c4be; }
     body.editing [contenteditable="true"]:focus { outline: 2px solid #e48767; background: rgba(228,135,103,.08); }
-    body.editing .reveal { opacity: 1; transform: none; }
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Ir al contenido principal</a>
-  <header class="site-header"><nav class="nav" aria-label="Navegación principal"><a class="brand" href="#inicio" aria-label="MNM Trío, inicio"><img class="logo-on-dark" src="assets/branding/mnm-logo-white.svg" alt="" width="363" height="258"><img class="logo-on-light" src="assets/branding/mnm-logo-dark.svg" alt="" width="363" height="258"></a><div class="nav-links"><a href="#musica">Música</a><a href="#banda">Banda</a><a href="#galeria">Fotos</a><a href="#rider">Rider</a><a href="#contacto">Booking</a></div><div class="nav-actions"><button class="nav-toggle" id="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-nav">☰</button><button class="theme-button" id="theme-toggle" type="button" aria-label="Cambiar tema">◐</button></div></nav><div class="mobile-nav" id="mobile-nav"><a href="#musica">Música</a><a href="#banda">Banda</a><a href="#galeria">Fotos</a><a href="#rider">Rider</a><a href="#contacto">Booking</a></div></header>
+  <header class="cabeza"><a class="logo" href="#inicio"><img src="assets/branding/mnm-logo-white.svg" alt="MNM Trío" width="363" height="258"></a><a class="ir" href="#contacto">CONTACTO</a></header>
   <main id="main">
-    <section class="hero" id="inicio"><figure class="hero-bg"><img src="assets/images/hero/mnm-grupal.webp" alt="MNM Trío tocando en vivo en un salón con columnas" width="960" height="1280" fetchpriority="high"></figure><div class="hero-inner reveal"><div class="hero-copy"><div class="eyebrow">Sierras chicas · Córdoba, Argentina</div><h1 class="hero-logo"><img src="assets/branding/mnm-logo-white.svg" alt="MNM Trío" width="363" height="258" fetchpriority="high"></h1><p class="hero-lead">Instrumental - Jazz - Rock - Original - Improvisación<br></p><div class="hero-actions"><a class="button button-primary" href="#musica">Ver videos</a><a class="button" href="#contacto">Contrataciones</a><a class="button" href="rider-tecnico-mnm.pdf" download="">Rider PDF ↓</a></div></div></div></section>
-    <section class="section reveal" id="sobre"><div class="section-heading"><div><div class="eyebrow">· La propuesta</div><h2>SOBRE MNM TRÍO</h2></div></div><div class="about-grid"><div class="about-copy"><p>MNM Trío es una formación instrumental de Córdoba, Argentina, que explora el jazz contemporáneo y la improvisación desde un lenguaje abierto, dinámico y expresivo.</p><p>Integrado por Álvaro Medrano en bajo, Juan Nieva en guitarra y André Maurel en batería, el trío reúne recorridos por el jazz, el rock, el folklore y la música latinoamericana.</p><p>La propuesta funciona en escenarios de escucha, festivales, salas, galerías, espacios culturales y eventos que buscan un show instrumental con intensidad y adaptación al lugar.</p></div><div class="fact-list"><div class="fact"><b>Formación</b><span>Trío instrumental</span></div><div class="fact"><b>Duración</b><span>50-70 minutos</span></div><div class="fact"><b>Formato</b><span>Acústico o amplificado</span></div><div class="fact"><b>Base</b><span>Córdoba, Argentina</span></div><div class="fact"><b>Ideal para</b><span>Festivales, salas y eventos culturales</span></div></div></div></section>
-    <section class="section reveal" id="musica"><div class="section-heading"><div><div class="eyebrow">· escuchanos</div><h2>Producciones Audiovisuales</h2></div><a class="button" href="https://www.youtube.com/@MNM.Tr%C3%ADo" target="_blank" rel="noopener">Canal de YouTube ↗</a></div><div class="video-grid"><article class="video-card"><div class="video-frame" data-yt="z4h0FmdXn4w"><button class="video-facade" type="button" data-title="MNM Trío - ATENTO" aria-label="Reproducir: MNM Trío - ATENTO"><img src="https://i.ytimg.com/vi/z4h0FmdXn4w/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></button></div><div class="card-body"><div class="eyebrow">Original · MNM Trío</div><h3>ATENTO</h3><p>Tema original de MNM Trío.</p><div class="credits">Video y edición: Esteban Camandone<br>Grabación, mezcla y mastering: Tomás Cerrada</div></div></article><article class="video-card"><div class="video-frame" data-yt="i4ovNNF43do"><button class="video-facade" type="button" data-title="MNM Trío - Tordo músico" aria-label="Reproducir: MNM Trío - Tordo músico"><img src="https://i.ytimg.com/vi/i4ovNNF43do/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></button></div><div class="card-body"><div class="eyebrow">Diego Schissi</div><h3>Tordo músico</h3><p>Obra de Diego Schissi interpretada por MNM Trío.</p><div class="credits">Batería: André Maurel · Guitarra: Juan Nieva · Bajo: Álvaro Medrano</div></div></article><article class="video-card"><div class="video-frame" data-yt="EPgMi-vJnwY"><button class="video-facade" type="button" data-title="MNM Trío - Brooklyn high" aria-label="Reproducir: MNM Trío - Brooklyn high"><img src="https://i.ytimg.com/vi/EPgMi-vJnwY/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></button></div><div class="card-body"><div class="eyebrow">Nelson Faria</div><h3>Brooklyn high</h3><p>Obra del músico brasilero Nelson Faria interpretada por MNM Trío.</p><div class="credits">Batería: André Maurel · Guitarra: Juan Nieva · Bajo: Álvaro Medrano</div></div></article></div></section>
-    <section class="section reveal" id="galeria"><div class="section-heading"><div><div class="eyebrow">· Archivo visual</div><h2>Fotos</h2></div><span class="mono">FOTOS · 01—04</span></div><div class="carousel-shell" tabindex="0" aria-label="Galería de fotos"><div class="carousel-viewport"><div class="carousel-track" id="carousel-track"><figure class="slide slide-grupal"><img src="assets/images/hero/mnm-grupal.webp" alt="MNM Trío tocando en vivo" loading="lazy" width="960" height="1280"><figcaption>MNM Trío · formación completa en vivo</figcaption></figure><figure class="slide slide-maurel"><img src="assets/images/members/mnm-maurel.webp" alt="André Maurel tocando batería" loading="lazy" width="1620" height="1080"><figcaption>André Maurel · batería</figcaption></figure><figure class="slide slide-medrano"><img src="assets/images/members/mnm-medrano.webp" alt="Álvaro Medrano tocando bajo" loading="lazy" width="1080" height="1620"><figcaption>Álvaro Medrano · bajo</figcaption></figure><figure class="slide slide-nieva"><img src="assets/images/members/mnm-nieva.webp" alt="Juan Nieva tocando guitarra" loading="lazy" width="1080" height="1620"><figcaption>Juan Nieva · guitarra</figcaption></figure></div></div><button class="icon-button carousel-control prev" id="carousel-prev" type="button" aria-label="Foto anterior">←</button><button class="icon-button carousel-control next" id="carousel-next" type="button" aria-label="Foto siguiente">→</button><div class="carousel-footer"><div class="dots" id="carousel-dots" role="group" aria-label="Seleccionar foto"></div><span class="mono" id="carousel-count" role="status" aria-live="polite">01 / 04</span></div></div></section>
-    <section class="section reveal" id="banda"><div class="section-heading"><div><div class="eyebrow">· La banda</div><h2>Integrantes</h2></div></div><div class="member-grid"><article class="member-card"><div class="member-photo member-photo--medrano"><img src="assets/images/members/mnm-medrano.webp" alt="Álvaro Medrano tocando bajo" loading="lazy" width="1080" height="1620"></div><div class="card-body"><div class="role">Bajo</div><h3>Álvaro Medrano</h3><p>Bajista y compositor. Su lenguaje combina inventiva rítmica y construcción de climas entre el baile, el movimiento y la exploración sonora.</p></div></article><article class="member-card"><div class="member-photo member-photo--nieva"><img src="assets/images/members/mnm-nieva.webp" alt="Juan Nieva tocando guitarra" loading="lazy" width="1080" height="1620"></div><div class="card-body"><div class="role">Guitarra</div><h3>Juan Nieva</h3><p>Guitarrista, productor y docente digital. Recorre folklore, rock, tango y jazz con soltura, creador de JNGuitarra.com su escuela digital.</p></div></article><article class="member-card"><div class="member-photo member-photo--maurel"><img src="assets/images/members/mnm-maurel.webp" alt="André Maurel tocando batería" loading="lazy" width="1620" height="1080"></div><div class="card-body"><div class="role">Batería</div><h3>André Maurel</h3><p>Baterista y compositor. Su versatilidad rítmica y sensibilidad creativa convierten la batería en un motor expresivo.</p></div></article></div></section>
-    <section class="rider-band reveal" id="rider"><div class="section"><div class="section-heading"><div><div class="eyebrow">· Producción</div><h2>La técnica</h2><p class="lede">Resumen de necesidades para una presentación de 50 a 70 minutos. El detalle completo está en el rider en PDF descargable.</p></div><a class="button button-coral" href="rider-tecnico-mnm.pdf" download="">Descargar rider PDF ↓</a></div><div class="rider-grid"><div class="rider-item"><strong>Backline</strong><span>Batería completa, guitarra y bajo con amplificación y equipamiento de back line propios.</span></div><div class="rider-item"><strong>PA</strong><span>Sistema orientativo desde 300 W RMS, a confirmar según aforo y venue.</span></div><div class="rider-item"><strong>Monitoreo</strong><span>3 monitores, uno por músico, con 220v.</span></div><div class="rider-item"><strong>Formato</strong><span>Acústico o amplificado, adaptable al espacio.</span></div></div><table class="input-table"><thead><tr><th>Canal</th><th>Fuente</th><th>Conexión</th></tr></thead><tbody><tr><td>01-06</td><td>Bombo, redoblante, toms, OH L / OH R</td><td>Micrófonos</td></tr><tr><td>07</td><td>Bajo</td><td>DI</td></tr><tr><td>08</td><td>Guitarra</td><td>Mic o DI</td></tr><tr><td>09-10</td><td>Voces opcionales, si el repertorio o la producción las requiere</td><td>Micrófonos</td></tr></tbody></table></div></section>
-    <section class="section reveal" id="recursos"><div class="section-heading"><div><div class="eyebrow">· Material importante</div><h2>Necesarios para la producción</h2><p class="lede">Accesos directos para conocernos, programar y coordinar tu evento.</p></div></div><div class="resource-grid"><article class="resource-card"><div class="eyebrow">Prensa</div><h3>Carpeta completa</h3><p>Fotos, videos y material de prensa para programadores y medios.</p><a class="button button-primary" href="https://drive.google.com/drive/folders/1pYYdS91ni0eL767dDGwYZU3x_s9TMLy6?usp=drive_link" target="_blank" rel="noopener">Abrir Drive ↗</a></article><article class="resource-card"><div class="eyebrow">EPK</div><h3>Dossier PDF</h3><p>Presentación descargable de prensa.</p><a class="button" href="Dossier%20MNM.pdf" download="">Descargar Dossier</a></article><article class="resource-card"><div class="eyebrow">Producción</div><h3>Rider técnico</h3><p>Stage plot, necesidades de PA, monitoreo e input list para el equipo técnico.</p><a class="button" href="rider-tecnico-mnm.pdf" download="">Descargar Rider</a></article></div></section>
-    <section class="section reveal" id="contacto"><div class="section-heading"><div><div class="eyebrow">· Booking</div><h2>CONTACTANOS PARA TU EVENTO</h2></div></div><div class="contact-layout"><div class="contact-panel"><div class="eyebrow">Canales oficiales</div><div class="contact-links"><a href="mailto:mnmtrio.contacto@gmail.com">mnmtrio.contacto@gmail.com</a><a href="https://wa.me/5493513257614" target="_blank" rel="noopener">André Maurel · WhatsApp ↗<br><small>+54 9 3513 25-7614</small></a><a href="https://wa.me/5493543516109" target="_blank" rel="noopener">Juan Nieva · WhatsApp ↗<br><small>+54 3 5435 16109</small></a><a href="https://wa.me/5493513874864" target="_blank" rel="noopener">Álvaro Medrano · WhatsApp ↗<br><small>+54 9 3513 87-4864</small></a><a href="https://www.youtube.com/@MNM.Tr%C3%ADo" target="_blank" rel="noopener">YouTube · canal oficial ↗</a><a href="https://www.instagram.com/trio.mnm/" target="_blank" rel="noopener">Instagram · @trio.mnm ↗</a><a href="https://linktr.ee/mnm.trio" target="_blank" rel="noopener">Linktree · MNM Trío ↗</a></div></div><div class="contact-panel"><div class="eyebrow">Consulta de contratación</div><form id="booking-form"><div class="field"><label for="contact-name">Nombre / organización</label><input id="contact-name" name="name" autocomplete="name" required=""></div><div class="field"><label for="contact-email">Email</label><input id="contact-email" name="email" type="email" autocomplete="email" required=""></div><div class="field"><label for="contact-message">Fecha, lugar y propuesta</label><textarea id="contact-message" name="message" required=""></textarea></div><button class="button button-primary" type="submit">Preparar consulta por email →</button><p class="form-help">El botón abre tu aplicación de correo en otra ventana con el mensaje preparado para enviarlo.</p><p class="form-status" id="form-status" role="status" aria-live="polite"></p></form></div></div></section>
+    <section class="entrada" id="inicio">
+      <video id="fragmento" playsinline preload="auto" aria-label="MNM Trío tocando ATENTO"></video>
+      <div class="letras"><h1><svg viewBox="117 102 363 258" fill="#fff" role="img" aria-label="MNM Trío"><g><path transform="translate(127.44 243.71) scale(0.18329)" d="M731 0V-667H612L404-159 197-667H78V0H161V-555L387 0H421L648-555V0H731Z"/></g><g><path transform="translate(232.87 244.14) scale(0.18329)" d="M630 0V-667H547V-140L163-667H78V0H161V-538L550 0H630Z"/></g><g><path transform="translate(319.28 243.71) scale(0.18329)" d="M731 0V-667H612L404-159 197-667H78V0H161V-555L387 0H421L648-555V0H731Z"/></g><g><path d="M195 269.5h205.4v5H195z"/><path transform="translate(194.36 337.78) scale(0.06125)" d="M326 0V-593H538V-667H32V-593H243V0H326Z"/><path transform="translate(260.07 337.78) scale(0.06125)" d="M150 0V-342C172-381 235-419 281-419 293-419 302-418 311-416V-493C245-493 189-456 150-405V-483H75V0H150Z"/><path transform="translate(316.3 337.78) scale(0.06125)" d="M307-700H229L81-556H138L307-700ZM150 0V-483H75V0H150Z"/><path transform="translate(366.09 337.78) scale(0.06125)" d="M286 12C433 12 525-102 525-242 525-382 433-495 286-495 139-495 47-382 47-242 47-102 139 12 286 12ZM286-55C183-55 125-143 125-242 125-340 183-428 286-428 389-428 446-340 446-242 446-143 389-55 286-55Z"/></g></svg></h1><p>JAZZ/ROCK FUSION</p></div>
+      <button class="sonido" type="button" aria-label="Sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="m17 9.5 5 5m0-5-5 5"/></svg></button>
+    </section>
+    <section class="temas" id="temas">
+      <img class="fondo ver" src="https://i.ytimg.com/vi/z4h0FmdXn4w/maxresdefault.jpg" alt="" loading="lazy"><img class="fondo" src="https://i.ytimg.com/vi/i4ovNNF43do/maxresdefault.jpg" alt="" loading="lazy"><img class="fondo" src="https://i.ytimg.com/vi/EPgMi-vJnwY/maxresdefault.jpg" alt="" loading="lazy">
+      <div class="tema" data-yt="z4h0FmdXn4w" data-title="ATENTO"><img src="https://i.ytimg.com/vi/z4h0FmdXn4w/maxresdefault.jpg" alt="" width="1280" height="720"><button type="button" aria-label="Reproducir ATENTO"></button></div>
+      <div class="tema" data-yt="i4ovNNF43do" data-title="Tordo músico"><img src="https://i.ytimg.com/vi/i4ovNNF43do/maxresdefault.jpg" alt="" width="1280" height="720"><button type="button" aria-label="Reproducir Tordo músico"></button></div>
+      <div class="tema" data-yt="EPgMi-vJnwY" data-title="Brooklyn high"><img src="https://i.ytimg.com/vi/EPgMi-vJnwY/maxresdefault.jpg" alt="" width="1280" height="720"><button type="button" aria-label="Reproducir Brooklyn high"></button></div>
+    </section>
+    <section class="trio" id="trio">
+      <article class="musico" style="--foco:3%"><video src="assets/video/medrano.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><img src="assets/images/members/retrato-medrano-1000.webp" alt="" width="1000" height="1500"><span class="grande">Álvaro Medrano</span><button type="button" aria-label="Ver a Álvaro Medrano tocando"></button></article>
+      <article class="musico" style="--foco:24%"><video src="assets/video/nieva.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><img src="assets/images/members/retrato-nieva-1000.webp" alt="" width="1000" height="1500"><span class="grande">Juan Nieva</span><button type="button" aria-label="Ver a Juan Nieva tocando"></button></article>
+      <article class="musico" style="--foco:44%"><video src="assets/video/maurel.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><img src="assets/images/members/retrato-maurel-1000.webp" alt="" width="1000" height="1500"><span class="grande">André Maurel</span><button type="button" aria-label="Ver a André Maurel tocando"></button></article>
+    </section>
+    <section class="grupales">
+      <div class="quieta">
+        <div class="capa"><picture><source media="(max-width: 760px), (max-aspect-ratio: 1)" srcset="assets/images/hero/trio-anden-1100.webp"><img src="assets/images/hero/trio-chapa-1200.webp" srcset="assets/images/hero/trio-chapa-1200.webp 1200w, assets/images/hero/trio-chapa-2400.webp 2400w" sizes="100vw" alt="Juan Nieva, André Maurel y Álvaro Medrano" width="2400" height="1794"></picture></div>
+        <div class="capa"><picture><source media="(max-width: 760px), (max-aspect-ratio: 1)" srcset="assets/images/gallery/mnm-ronda-1200.webp"><img src="assets/images/hero/trio-abajo-1100.webp" srcset="assets/images/hero/trio-abajo-1100.webp 1100w, assets/images/hero/trio-abajo-2200.webp 2200w" sizes="100vw" alt="MNM Trío" width="2200" height="1174"></picture></div>
+        <div class="capa solo-ancho"><picture><img src="assets/images/gallery/mnm-chapa-02-900.webp" srcset="assets/images/gallery/mnm-chapa-02-900.webp 900w, assets/images/gallery/mnm-chapa-02-1800.webp 1800w" sizes="100vw" alt="MNM Trío" width="1800" height="1200"></picture></div>
+        <div class="capa contacto"><img src="assets/images/hero/mnm-banco-2000.webp" alt="" width="2000" height="1125">
+          <div class="personas"><a class="persona" style="--x:0%" href="https://wa.me/5493513874864?text=Hola%2C%20quiero%20consultar%20por%20una%20fecha%20de%20MNM%20Tr%C3%ADo." target="_blank" rel="noopener"><span class="grande">Álvaro Medrano</span><span>WhatsApp</span></a><a class="persona" style="--x:53%" href="https://wa.me/5493513257614?text=Hola%2C%20quiero%20consultar%20por%20una%20fecha%20de%20MNM%20Tr%C3%ADo." target="_blank" rel="noopener"><span class="grande">André Maurel</span><span>WhatsApp</span></a><a class="persona" style="--x:100%;--y:0%" href="https://wa.me/5493543516109?text=Hola%2C%20quiero%20consultar%20por%20una%20fecha%20de%20MNM%20Tr%C3%ADo." target="_blank" rel="noopener"><span class="grande">Juan Nieva</span><span>WhatsApp</span></a></div>
+          <footer class="pie"><a href="mailto:mnmtrio.contacto@gmail.com">Email</a><a href="https://www.instagram.com/trio.mnm/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@MNM.Tr%C3%ADo" target="_blank" rel="noopener">YouTube</a><a href="rider-tecnico-mnm.pdf" download="">Rider</a><a href="Dossier%20MNM.pdf" download="">Dossier</a><a href="https://drive.google.com/drive/folders/1pYYdS91ni0eL767dDGwYZU3x_s9TMLy6?usp=drive_link" target="_blank" rel="noopener">Prensa</a></footer>
+        </div>
+      </div>
+      <span id="contacto"></span>
+    </section>
   </main>
-  <footer class="site-footer"><span>MNM Trío · Córdoba, Argentina</span><span class="mono">mnmtrio.contacto@gmail.com</span></footer>
   <script>
-    function facadeHTML(id, title) { return '<button class="video-facade" type="button" data-title="' + title + '" aria-label="Reproducir: ' + title + '"><img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></button>'; }
-    document.addEventListener('click', event => { const btn = event.target.closest('.video-facade'); if (!btn || document.body.classList.contains('editing')) return; const frame = btn.parentElement; const iframe = document.createElement('iframe'); iframe.src = 'https://www.youtube.com/embed/' + frame.dataset.yt + '?autoplay=1&rel=0'; iframe.title = btn.dataset.title; iframe.allow = 'autoplay; encrypted-media; picture-in-picture; web-share; fullscreen'; iframe.allowFullscreen = true; frame.replaceChildren(iframe); });
-    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    const root = document.documentElement;
-    const savedTheme = localStorage.getItem('mnm-theme');
-    if (savedTheme) root.dataset.theme = savedTheme;
-    document.getElementById('theme-toggle').addEventListener('click', () => { const next = root.dataset.theme === 'dark' ? 'light' : 'dark'; root.dataset.theme = next; localStorage.setItem('mnm-theme', next); });
-    const navToggle = document.getElementById('nav-toggle');
-    const mobileNav = document.getElementById('mobile-nav');
-    navToggle.addEventListener('click', () => { const isOpen = mobileNav.classList.toggle('is-open'); navToggle.setAttribute('aria-expanded', String(isOpen)); navToggle.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú'); });
-    mobileNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { mobileNav.classList.remove('is-open'); navToggle.setAttribute('aria-expanded', 'false'); navToggle.setAttribute('aria-label', 'Abrir menú'); }));
-    const track = document.getElementById('carousel-track');
-    const slides = Array.from(track.children); const dots = document.getElementById('carousel-dots'); const count = document.getElementById('carousel-count'); let current = 0; let timer;
-    slides.forEach((_, index) => { const dot = document.createElement('button'); dot.className = 'dot'; dot.type = 'button'; dot.setAttribute('aria-label', `Ver foto ${index + 1}`); dot.addEventListener('click', () => { showSlide(index); restartCarousel(); }); dots.appendChild(dot); });
-    function showSlide(index) { current = (index + slides.length) % slides.length; track.style.transform = `translateX(-${current * 100}%)`; Array.from(dots.children).forEach((dot, i) => { dot.classList.toggle('active', i === current); dot.setAttribute('aria-current', i === current ? 'true' : 'false'); }); count.textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`; }
-    function restartCarousel() { clearInterval(timer); if (document.body.classList.contains('editing')) return; timer = setInterval(() => showSlide(current + 1), 5500); }
-    document.getElementById('carousel-prev').addEventListener('click', () => { showSlide(current - 1); restartCarousel(); }); document.getElementById('carousel-next').addEventListener('click', () => { showSlide(current + 1); restartCarousel(); }); document.querySelector('.carousel-shell').addEventListener('mouseenter', () => clearInterval(timer)); document.querySelector('.carousel-shell').addEventListener('mouseleave', restartCarousel);
-    document.querySelector('.carousel-shell').addEventListener('keydown', event => { if (event.key === 'ArrowLeft') { showSlide(current - 1); restartCarousel(); } else if (event.key === 'ArrowRight') { showSlide(current + 1); restartCarousel(); } });
-    showSlide(0); restartCarousel();
-    const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } }), { threshold: .12 }); document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
-    document.getElementById('booking-form').addEventListener('submit', event => { event.preventDefault(); const form = new FormData(event.currentTarget); const subject = encodeURIComponent(`Consulta de contratación - ${form.get('name')}`); const body = encodeURIComponent(`Nombre / organización: ${form.get('name')}\nEmail: ${form.get('email')}\n\nPropuesta:\n${form.get('message')}`); window.location.href = `mailto:mnmtrio.contacto@gmail.com?subject=${subject}&body=${body}`; document.getElementById('form-status').textContent = 'Se abrió tu cliente de email con la consulta lista para enviar.'; });
+    const $$ = (s, d = document) => Array.from(d.querySelectorAll(s)), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const editando = () => document.body.classList.contains('editing');
+
+    /* Entrada. Los navegadores no dejan sonar un video antes del primer toque o clic: se intenta con sonido y, si no, arranca mudo */
+    const entrada = document.getElementById('inicio'), frag = document.getElementById('fragmento');
+    frag.src = 'assets/video/atento-inicio' + (matchMedia('(max-aspect-ratio: 1)').matches ? '-vertical' : '') + '.mp4';
+    const verSonido = () => entrada.classList.toggle('con-sonido', !frag.muted);
+    const letras = si => entrada.classList.toggle('fin', si);
+    function arrancar() {
+      frag.play().then(verSonido).catch(() => { frag.muted = true; verSonido(); frag.play().catch(() => letras(true)); });
+    }
+    function desdeCero() { frag.muted = false; frag.currentTime = 0; letras(false); arrancar(); }
+    frag.addEventListener('timeupdate', () => { if (frag.currentTime > 9.4) letras(true); });
+    frag.addEventListener('ended', () => letras(true)); frag.addEventListener('error', () => letras(true));
+    entrada.addEventListener('click', e => {
+      if (editando()) return;
+      if (frag.muted || frag.ended) desdeCero(); else if (e.target.closest('.sonido')) { frag.muted = true; verSonido(); }
+    });
+    if (quieto) letras(true); else arrancar();
+    new IntersectionObserver(([x]) => {
+      document.body.classList.toggle('pasado', !x.isIntersecting);
+      if (quieto || frag.ended) return;
+      if (x.isIntersecting) { if (frag.paused && frag.currentTime && !document.querySelector('.tema.suena')) frag.play().catch(() => {}); } else frag.pause();
+    }, { threshold: .3 }).observe(entrada);
+
+    /* Temas */
+    const temas = document.getElementById('temas'), fondos = $$('.fondo'), lista = $$('.tema');
+    const fondo = n => fondos.forEach((f, i) => f.classList.toggle('ver', i === n));
+    function callar() { lista.forEach(t => { t.classList.remove('suena'); t.querySelector('iframe')?.remove(); }); temas.classList.remove('sonando'); }
+    lista.forEach((t, n) => {
+      t.addEventListener('pointerenter', () => { if (!temas.classList.contains('sonando')) fondo(n); });
+      t.querySelector('button').addEventListener('click', () => {
+        if (editando()) return;
+        // YouTube no reproduce incrustado al abrir el archivo desde el disco: ahí se abre en YouTube
+        if (location.protocol === 'file:') { window.open('https://www.youtube.com/watch?v=' + t.dataset.yt, '_blank', 'noopener'); return; }
+        callar(); fondo(n); t.classList.add('suena'); temas.classList.add('sonando');
+        const f = document.createElement('iframe'); f.src = 'https://www.youtube.com/embed/' + t.dataset.yt + '?autoplay=1&rel=0&playsinline=1'; f.title = t.dataset.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; web-share; fullscreen'; f.referrerPolicy = 'strict-origin-when-cross-origin'; t.append(f);
+      });
+    });
+
+    /* Los tres */
+    const musicos = $$('.musico');
+    function activar(m) { musicos.forEach(x => { const si = x === m, v = x.querySelector('video'); if (si) v.play().then(() => { if (x.dataset.si) x.classList.add('activo'); }).catch(() => {}); else { x.classList.remove('activo'); v.pause(); } if (si) x.dataset.si = 1; else delete x.dataset.si; }); }
+    musicos.forEach(m => {
+      m.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') activar(m); });
+      m.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') activar(null); });
+      let toque = ''; const b = m.querySelector('button');
+      b.addEventListener('pointerdown', e => { toque = e.pointerType; });
+      b.addEventListener('click', () => { if (toque !== 'mouse') activar(m.dataset.si ? null : m); toque = ''; });
+    });
+    new IntersectionObserver(([x]) => { if (!x.isIntersecting) activar(null); }).observe(document.getElementById('trio'));
+
+    /* Grupales */
+    const grupales = document.querySelector('.grupales'), capas = $$('.capa'), tope = x => Math.min(1, Math.max(0, x));
+    function pintar() {
+      const r = grupales.getBoundingClientRect(), v = capas.filter(c => getComputedStyle(c).display !== 'none'), t = tope(-r.top / (r.height - innerHeight)) * (v.length - 1);
+      v.forEach((c, i) => {
+        if (!i) return;
+        const q = tope((t - i + 1) / .85), [a, b, d] = [0, .22, .44].map(k => { const p = tope((q - k) / .56); return (100 - 100 * p * p * (3 - 2 * p)).toFixed(2) + '%'; });
+        c.style.visibility = q ? 'visible' : 'hidden';
+        c.style.clipPath = q === 1 ? 'none' : `polygon(0 100%, 0 ${a}, 33.4% ${a}, 33.4% ${b}, 66.7% ${b}, 66.7% ${d}, 100% ${d}, 100% 100%)`;
+      });
+    }
+    let pedido = 0; const pedir = () => { pedido = pedido || requestAnimationFrame(() => { pedido = 0; pintar(); }); };
+    addEventListener('scroll', pedir, { passive: true }); addEventListener('resize', pedir); pintar();
   </script>
   <script>
     /* ===== Editor de textos: abrir con index.html?editar (o Ctrl+Shift+E) ===== */
     (function () {
-      const EDITABLE = 'h1:not(.hero-logo),h2,h3,p,figcaption,.eyebrow,.role,.credits,.fact b,.fact span,.rider-item strong,.rider-item span,th,td,.mono:not(#carousel-count),.nav-links a,.mobile-nav a,.button,.contact-links a,label,.site-footer span,.skip-link,.contact-panel form button';
-      const initialTheme = document.documentElement.dataset.theme;
+      const EDITABLE = '.grande,.letras p,.persona span,.pie a';
       let bar = null, handle = null, dirty = false;
 
       function targets() {
@@ -224,7 +257,6 @@
       function setEditing(on) {
         document.body.classList.toggle('editing', on);
         targets().forEach(el => { if (on) { el.setAttribute('contenteditable', 'true'); el.setAttribute('spellcheck', 'true'); } else { el.removeAttribute('contenteditable'); el.removeAttribute('spellcheck'); } });
-        clearInterval(timer); if (!on) restartCarousel();
         if (bar) bar.querySelector('#ed-toggle').textContent = on ? '👁 Ver sin editar' : '✏️ Seguir editando';
       }
       function status(msg) { if (bar) bar.querySelector('.ed-status').textContent = msg; }
@@ -233,16 +265,11 @@
       function serialize() {
         const clone = document.documentElement.cloneNode(true);
         clone.querySelector('#editor-bar')?.remove();
-        clone.dataset.theme = initialTheme;
-        clone.querySelectorAll('[contenteditable],[spellcheck]').forEach(el => { el.removeAttribute('contenteditable'); el.removeAttribute('spellcheck'); });
-        clone.querySelectorAll('.reveal.visible').forEach(el => el.classList.remove('visible'));
-        clone.querySelector('#mobile-nav')?.classList.remove('is-open');
-        const nt = clone.querySelector('#nav-toggle'); if (nt) { nt.setAttribute('aria-expanded', 'false'); nt.setAttribute('aria-label', 'Abrir menú'); }
-        clone.querySelectorAll('.video-frame[data-yt]').forEach(f => { const t = f.querySelector('iframe')?.title || f.querySelector('.video-facade')?.dataset.title || ''; f.innerHTML = facadeHTML(f.dataset.yt, t); });
-        const tr = clone.querySelector('#carousel-track'); if (tr) tr.removeAttribute('style');
-        const dt = clone.querySelector('#carousel-dots'); if (dt) dt.innerHTML = '';
-        const ct = clone.querySelector('#carousel-count'); if (ct) ct.textContent = '01 / ' + String(document.querySelectorAll('#carousel-track > .slide').length).padStart(2, '0');
-        const fs = clone.querySelector('#form-status'); if (fs) fs.textContent = '';
+        clone.querySelectorAll('.capa').forEach(x => x.removeAttribute('style'));
+        clone.querySelectorAll('.musico').forEach(x => { x.classList.remove('activo'); x.removeAttribute('data-si'); });
+        clone.querySelectorAll('.tema iframe').forEach(x => x.remove()); clone.querySelectorAll('.temas, .tema').forEach(x => x.classList.remove('sonando', 'suena'));
+        clone.querySelectorAll('.fondo').forEach((x, i) => x.classList.toggle('ver', i === 0));
+        clone.querySelector('.entrada')?.classList.remove('fin', 'con-sonido'); clone.querySelector('#fragmento')?.removeAttribute('src');
         clone.querySelector('body').removeAttribute('class');
         clone.querySelectorAll('[class=""],[style=""]').forEach(el => { if (el.getAttribute('class') === '') el.removeAttribute('class'); if (el.getAttribute('style') === '') el.removeAttribute('style'); });
         return '<!doctype html>\n' + clone.outerHTML + '\n';
@@ -271,8 +298,7 @@
         bar.querySelector('#ed-save').addEventListener('click', save);
         setEditing(true);
         document.addEventListener('input', e => { if (e.target.isContentEditable) markDirty(); });
-        document.addEventListener('click', e => { if (document.body.classList.contains('editing') && e.target.closest('a,label,.contact-panel form button')) e.preventDefault(); }, true);
-        document.addEventListener('submit', e => { if (document.body.classList.contains('editing')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+        document.addEventListener('click', e => { if (document.body.classList.contains('editing') && e.target.closest('a,summary')) e.preventDefault(); }, true);
         document.addEventListener('keydown', e => {
           if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); save(); return; }
           if (!e.target.isContentEditable) return;
@@ -287,6 +313,4 @@
       document.addEventListener('keydown', e => { if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'e') openEditor(); });
     })();
   </script>
-
-
 </body></html>
